@@ -19,11 +19,12 @@ competencias:
     emisor: Cyber Hacktics
     fecha: oct. 2026
     detalle: 10.417 puntos en equipo
-    url: https://credforge.app/credentials/f3cc4571-30f4-4920-9d23-4d902f7fe9e4
+    url: https://credforge.app/credentials/f3cc4571-30f4-4920-9d23-4d902f7fe9e4/certificate
   - nombre: IBM Bob 2.0 Hackathon
     emisor: lablab.ai
     fecha: sept. 2026
     detalle: Hackathon de inteligencia artificial
+    url: /assets/docs/certificados/IBM-Bob-hackathon-certificate.pdf
 
 cursos:
   - nombre: Introducción a Linux
@@ -37,3 +38,4 @@ cursos:
   - nombre: Curso de Ciberseguridad
     emisor: Universidad Estatal Península de Santa Elena
     fecha: oct. 2025
+    url: /assets/docs/certificados/cybersecurity-certificate.jpg

@@ -14,9 +14,25 @@ markdown: kramdown
 kramdown:
   input: GFM
   syntax_highlighter: rouge
-permalink: /writeups/:title/
 timezone: America/Guayaquil
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-exclude: [README.md]
+collections:
+  writeups:
+    output: true
+    permalink: /writeups/:name/
+  blog:
+    output: true
+    permalink: /blog/:name/
+  proyectos:
+    output: true
+    permalink: /proyectos/:name/
+defaults:
+  - scope: {type: writeups}
+    values: {layout: post, kind: writeups}
+  - scope: {type: blog}
+    values: {layout: post, kind: blog}
+  - scope: {type: proyectos}
+    values: {layout: post, kind: proyectos}
+exclude: [README.md, Gemfile, Gemfile.lock, _plantillas]

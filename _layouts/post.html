@@ -2,7 +2,7 @@
 layout: default
 ---
 <article class="wrap page">
-  <a class="mono back" href="{{ '/writeups/' | relative_url }}">← cd ../writeups</a>
+  <a class="mono back" href="{{ '/' | append: page.kind | append: '/' | relative_url }}">← cd ../{{ page.kind }}</a>
   <h1>{{ page.title }}</h1>
   <p class="meta mono">{{ page.date | date: "%d/%m/%Y" }}{% if page.platform %} · {{ page.platform }}{% endif %}{% if page.difficulty %} · {{ page.difficulty }}{% endif %}</p>
   {% if page.tags %}<p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}

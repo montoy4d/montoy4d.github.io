@@ -1,17 +1,11 @@
 ---
 layout: default
 title: Writeups
-description: Writeups de máquinas, CTF y laboratorios de seguridad ofensiva.
+description: Laboratorios, máquinas y CTF resueltos paso a paso: el razonamiento, los obstáculos y la solución.
 ---
-<div class="wrap page" style="max-width:1040px">
+<div class="wrap page wide">
   <p class="mono kicker"><span class="r">$</span> ls -t ~/writeups</p>
   <h1>Writeups</h1>
-  <p class="lead">Cómo resolví máquinas, retos de CTF y laboratorios: reconocimiento, explotación y lo que aprendí en cada uno.</p>
-  {% if site.posts.size > 0 %}
-  <ul class="list">
-    {% for post in site.posts %}
-    <li><a href="{{ post.url | relative_url }}"><div><h3>{{ post.title }}</h3>{% if post.description %}<p>{{ post.description }}</p>{% endif %}</div><span class="d">{{ post.date | date: "%d/%m/%Y" }}</span></a></li>
-    {% endfor %}
-  </ul>
-  {% else %}<p class="empty"># Próximamente.</p>{% endif %}
+  <p class="lead">Laboratorios, máquinas y CTF resueltos paso a paso: el razonamiento, los obstáculos y la solución.</p>
+  {% include list.html items=site.writeups dir="~/writeups" msg="Los primeros writeups vienen en camino." %}
 </div>

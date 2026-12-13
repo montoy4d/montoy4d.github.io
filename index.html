@@ -1,0 +1,88 @@
+---
+layout: default
+title: Adrián Montoya · Penetration Tester
+---
+<div class="wrap">
+  <div class="hero">
+    <p class="prompt">root<span class="r">@</span>montoy4d:~# whoami<span class="cur"></span></p>
+    <h1>Tu aplicación,<br>vista por un <span class="r">atacante</span>.</h1>
+    <p class="lead">Soy Adrián Montoya, penetration tester. Encuentro las vulnerabilidades de aplicaciones web y API antes de que alguien las aproveche, y explico con claridad cómo corregirlas.</p>
+    <div class="cta">
+      <a class="btn" href="#contacto">Hablemos de tu proyecto</a>
+      <a class="btn ghost" href="{{ '/assets/docs/CV-Adrian-Montoya.pdf' | relative_url }}" download>Descargar CV</a>
+    </div>
+    <div class="stats">
+      <div><b>Web y API</b><span>Pentesting de caja negra</span></div>
+      <div><b>Top 125 / 5.637</b><span>Holmes CTF 2026 · Hack The Box</span></div>
+      <div><b>eJPT · CJCA</b><span>Certificaciones en preparación</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <p class="mono kicker"><span class="r">$</span> ./servicios --list</p>
+    <h2>Qué puedo hacer por tu proyecto</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="M24 24L37 11"/></svg></div>
+        <h3>Mapeo de exposición externa</h3>
+        <p>Descubro todo lo que tu proyecto expone en internet y que un atacante podría usar para entrar.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12L6 24l11 12M31 12l11 12-11 12M27 9l-6 30"/></svg></div>
+        <h3>Pentest web y API</h3>
+        <p>Pruebas de caja negra para encontrar y explotar vulnerabilidades antes de que lo haga un atacante.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24a16 16 0 1 1-5-11.6"/><path d="M40 6v8h-8"/><path d="M18 24l4 4 8-8"/></svg></div>
+        <h3>Re-test de correcciones</h3>
+        <p>Verifico que cada fallo reportado quedó corregido y que la solución no abrió nuevas brechas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="mono kicker"><span class="r">$</span> ls -t ~/writeups</p>
+    <h2>Últimos writeups</h2>
+    {% if site.posts.size > 0 %}
+    <ul class="list">
+      {% for post in site.posts limit:4 %}
+      <li><a href="{{ post.url | relative_url }}"><div><h3>{{ post.title }}</h3>{% if post.description %}<p>{{ post.description }}</p>{% endif %}</div><span class="d">{{ post.date | date: "%d/%m/%Y" }}</span></a></li>
+      {% endfor %}
+    </ul>
+    <p style="margin-top:22px"><a class="mono" href="{{ '/writeups/' | relative_url }}">Ver todos →</a></p>
+    {% else %}
+    <p class="empty"># Próximamente: writeups de máquinas, CTF y laboratorios.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="mono kicker"><span class="r">$</span> cat ~/proyectos/edr.md</p>
+    <h2>Proyecto destacado</h2>
+    <div class="card">
+      <h3>EDR para detectar exfiltración de información</h3>
+      <p>Sistema de detección y respuesta sobre Elastic para entornos corporativos: telemetría de endpoints Windows, dominio Active Directory y captura selectiva de memoria volátil.</p>
+      <a class="more" href="{{ '/proyectos/edr/' | relative_url }}">Ver proyecto →</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap contact">
+    <div>
+      <p class="mono kicker"><span class="r">$</span> ./contacto</p>
+      <h2>¿Quieres saber qué tan expuesta está tu aplicación?</h2>
+      <p class="lead">Cuéntame sobre tu proyecto. Todo trabajo se realiza con autorización por escrito, total confidencialidad y un informe claro con evidencias y recomendaciones.</p>
+    </div>
+    <div class="links">
+      <a href="https://wa.me/{{ site.whatsapp }}"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M8 40l3-9a15 15 0 1 1 6 6z"/></svg>WhatsApp · +593 93 972 8571</a>
+      <a href="mailto:{{ site.email }}"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="10" width="38" height="28" rx="3"/><path d="M6 12l18 14 18-14"/></svg>{{ site.email }}</a>
+      <a href="{{ site.linkedin }}"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="6" y="6" width="36" height="36" rx="4"/><path d="M15 21v13M15 14v1M23 34V21m0 6a6 6 0 0 1 12 0v7"/></svg>LinkedIn · Adrián Montoya</a>
+    </div>
+  </div>
+</section>

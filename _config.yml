@@ -1,0 +1,22 @@
+title: Adrián Montoya
+description: Penetration Tester · Seguridad ofensiva en aplicaciones web y API
+url: "https://montoy4d.github.io"
+baseurl: ""
+lang: es
+author: Adrián Montoya
+email: montoywork4@gmail.com
+whatsapp: "593939728571"
+linkedin: "https://www.linkedin.com/in/adri%C3%A1n-montoya-053247440/"
+github: "https://github.com/montoy4d"
+hackthebox: "https://profile.hackthebox.com/profile/01a007ed-dcb7-71db-b6b5-4c3c3e9c4b70"
+tryhackme: "https://tryhackme.com/p/montoy4d"
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+permalink: /writeups/:title/
+timezone: America/Guayaquil
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+exclude: [README.md]

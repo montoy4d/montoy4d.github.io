@@ -1,15 +1,33 @@
-# montoy4d.github.io
+<div align="center">
 
-Portafolio y blog de **Adrián Montoya**, Penetration Tester especializado en seguridad ofensiva de aplicaciones web y API.
+```
+root@montoy4d:~# whoami
+```
 
-🌐 **Sitio:** [montoy4d.github.io](https://montoy4d.github.io)
+### Penetration Tester · Seguridad Ofensiva
+**Encuentro las vulnerabilidades de tu aplicación antes de que alguien las aproveche.**
 
-## Contenido
+[![Sitio](https://img.shields.io/badge/montoy4d.github.io-0f0f11?style=for-the-badge&logo=githubpages&logoColor=e0343f)](https://montoy4d.github.io)
+[![Writeups](https://img.shields.io/badge/Writeups-0f0f11?style=for-the-badge&logo=gitbook&logoColor=e0343f)](https://montoy4d.github.io/writeups/)
+[![CV](https://img.shields.io/badge/CV-0f0f11?style=for-the-badge&logo=readme&logoColor=e0343f)](https://montoy4d.github.io/assets/docs/CV-Adrian-Montoya.pdf)
 
-- **Servicios:** mapeo de exposición externa, pentest web y API, y re-test de correcciones.
-- **Writeups:** soluciones de máquinas, CTF y laboratorios.
-- **Proyectos:** EDR para detectar exfiltración de información y laboratorio de infraestructura.
-- **Sobre mí:** experiencia, formación y CV descargable.
+</div>
+
+---
+
+### `$ ./servicios --list`
+
+| | Servicio | Qué obtienes |
+|:-:|---|---|
+| 🔎 | **Mapeo de exposición externa** | Todo lo que tu proyecto expone en internet |
+| 💻 | **Pentest web y API** | Vulnerabilidades encontradas y explotadas antes que un atacante |
+| 🔁 | **Re-test de correcciones** | Confirmación de que cada fallo quedó corregido |
+
+### `$ ls ~/`
+
+- 📝 **Writeups:** máquinas, CTF y laboratorios resueltos paso a paso.
+- 🛡️ **EDR:** detección de exfiltración de información en entornos corporativos.
+- 🏁 **CTF:** Holmes CTF 2026 (Top 125 / 5.637) · DEADFACE CTF 2026.
 
 ## Contacto
 
@@ -17,4 +35,4 @@ Portafolio y blog de **Adrián Montoya**, Penetration Tester especializado en se
 
 ---
 
-<sub>Construido con Jekyll y publicado con GitHub Pages.</sub>
+<div align="center"><sub>Construido con Jekyll · Publicado con GitHub Pages</sub></div>

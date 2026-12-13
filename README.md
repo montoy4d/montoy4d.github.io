@@ -1,15 +1,20 @@
 # montoy4d.github.io
 
-Portafolio y blog de Adrián Montoya, Penetration Tester.
+Portafolio y blog de **Adrián Montoya**, Penetration Tester especializado en seguridad ofensiva de aplicaciones web y API.
 
-## Publicar un writeup
+🌐 **Sitio:** [montoy4d.github.io](https://montoy4d.github.io)
 
-1. Copia `_drafts/plantilla-writeup.md` a `_posts/AAAA-MM-DD-titulo.md`.
-2. Escribe en Markdown y guarda las capturas en `assets/img/`.
-3. `git add . && git commit -m "Nuevo writeup" && git push`
+## Contenido
 
-GitHub Pages publica los cambios en uno o dos minutos.
+- **Servicios:** mapeo de exposición externa, pentest web y API, y re-test de correcciones.
+- **Writeups:** soluciones de máquinas, CTF y laboratorios.
+- **Proyectos:** EDR para detectar exfiltración de información y laboratorio de infraestructura.
+- **Sobre mí:** experiencia, formación y CV descargable.
 
-## Actualizar el CV
+## Contacto
 
-Reemplaza `assets/docs/CV-Adrian-Montoya.pdf` manteniendo el mismo nombre.
+📧 montoywork4@gmail.com · 💼 [LinkedIn](https://www.linkedin.com/in/adri%C3%A1n-montoya-053247440/)
+
+---
+
+<sub>Construido con Jekyll y publicado con GitHub Pages.</sub>

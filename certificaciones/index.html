@@ -1,0 +1,32 @@
+---
+layout: default
+title: "Certificaciones"
+description: "Certificaciones profesionales, competencias CTF y cursos completados."
+---
+{% assign c = site.data.certificaciones %}
+<div class="wrap page wide">
+  <p class="mono kicker"><span class="r">$</span> ls ~/certificaciones</p>
+  <h1>Certificaciones</h1>
+  <p class="lead">Lo que he validado, lo que estoy preparando y dónde he competido.</p>
+
+  <h2 class="ch reveal">Profesionales</h2>
+  <div class="certs">
+  {% for x in c.profesionales %}
+    <div class="cert reveal"><span class="st prog">{{ x.estado }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+
+  <h2 class="ch reveal">Competencias CTF y hackathons</h2>
+  <div class="certs">
+  {% for x in c.competencias %}
+    <div class="cert reveal"><span class="st">{{ x.fecha }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.detalle %}<p class="det">{{ x.detalle }}</p>{% endif %}{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+
+  <h2 class="ch reveal">Cursos completados</h2>
+  <div class="certs">
+  {% for x in c.cursos %}
+    <div class="cert reveal"><span class="st">{{ x.fecha }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+</div>

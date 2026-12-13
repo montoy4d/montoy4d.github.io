@@ -1,0 +1,35 @@
+profesionales:
+  - nombre: eJPT · Junior Penetration Tester
+    emisor: INE Security
+    estado: En preparación
+  - nombre: CWES · Certified Web Exploitation Specialist
+    emisor: Hack The Box
+    estado: En preparación
+  - nombre: CJCA · Certified Junior Cybersecurity Associate
+    emisor: Hack The Box
+    estado: En preparación
+
+competencias:
+  - nombre: Holmes CTF 2026 · The Reichenbach Directive
+    emisor: Hack The Box
+    fecha: sept. 2026
+    detalle: Puesto 125 de 5.637 equipos · 111/111 flags
+  - nombre: DEADFACE CTF 2026
+    emisor: Cyber Hacktics
+    fecha: oct. 2026
+    detalle: 10.417 puntos en equipo
+  - nombre: IBM Bob 2.0 Hackathon
+    emisor: lablab.ai
+    fecha: sept. 2026
+    detalle: Hackathon de inteligencia artificial
+
+cursos:
+  - nombre: Introducción a Linux
+    emisor: Hack4u
+    fecha: feb. 2026
+  - nombre: Personalización de Linux
+    emisor: Hack4u
+    fecha: dic. 2025
+  - nombre: Curso de Ciberseguridad
+    emisor: Universidad Estatal Península de Santa Elena
+    fecha: oct. 2025

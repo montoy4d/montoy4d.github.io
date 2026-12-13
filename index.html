@@ -4,12 +4,48 @@ title: "montoy4d · Penetration Tester"
 ---
 <div class="wrap">
   <div class="hero">
+    <div class="hgrid">
+    <div class="hcol">
     <p class="prompt">root<span class="r">@</span>montoy4d:~# <span data-type="whoami">whoami</span><span class="cur"></span></p>
     <h1 class="reveal">Tu aplicación,<br>vista por un <span class="r">atacante</span>.</h1>
     <p class="lead reveal">Pruebas de penetración sobre aplicaciones web y API para encontrar las vulnerabilidades antes de que alguien las aproveche, con un informe claro de cómo corregirlas.</p>
     <div class="cta reveal">
       <a class="btn" href="#contacto">Hablemos de tu proyecto</a>
       <a class="btn ghost" href="{{ '/assets/docs/CV-Adrian-Montoya.pdf' | relative_url }}" download>Descargar CV</a>
+    </div>
+    </div>
+    <div class="docs reveal" aria-hidden="true">
+      <div class="doc d3">
+        <div class="dh"><span>Hallazgo 03</span><em class="sev">Crítico</em></div>
+        <b class="dt2">Control de acceso roto en la API</b>
+        <i class="ln2 w9"></i><i class="ln2 w7"></i><i class="ln2 w8"></i>
+        <div class="code"><span><b>GET</b> /api/v1/users/<em>1002</em></span><span class="ok">HTTP/1.1 200 OK</span><i class="ln2 w6"></i><i class="ln2 w5"></i></div>
+        <i class="ln2 w9"></i><i class="ln2 w6"></i>
+      </div>
+      <div class="doc d2">
+        <div class="dh"><span>Resumen ejecutivo</span></div>
+        <i class="ln2 w9"></i><i class="ln2 w8"></i><i class="ln2 w5"></i>
+        <div class="bars">
+          <div><span>Crítico</span><i style="--w:70%;--c:#e0343f"></i></div>
+          <div><span>Alto</span><i style="--w:88%;--c:#f07a3e"></i></div>
+          <div><span>Medio</span><i style="--w:55%;--c:#e5b567"></i></div>
+          <div><span>Bajo</span><i style="--w:35%;--c:#6f9be0"></i></div>
+        </div>
+        <i class="ln2 w9"></i><i class="ln2 w7"></i>
+      </div>
+      <div class="doc d1">
+        <img src="{{ '/assets/img/gorra.png' | relative_url }}" alt="">
+        <h4>Informe de pentesting web</h4>
+        <p class="sub2">Auditoría de <span>Seguridad Ofensiva</span></p>
+        <dl>
+          <div><dt>Cliente</dt><dd><s></s></dd></div>
+          <div><dt>Objetivo</dt><dd><s class="s2"></s></dd></div>
+          <div><dt>Tipo</dt><dd>Caja negra</dd></div>
+          <div><dt>Pentester</dt><dd>montoy4d</dd></div>
+        </dl>
+        <p class="conf">Confidencial</p>
+      </div>
+    </div>
     </div>
     <div class="stats reveal">
       <div><b>Web · API · Infra</b><span>Pentesting de caja negra</span></div>

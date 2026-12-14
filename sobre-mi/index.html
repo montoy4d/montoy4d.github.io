@@ -4,29 +4,22 @@ title: "Sobre mí"
 description: "Quién está detrás de montoy4d."
 ---
 <div class="wrap page wide">
-  <p class="mono kicker"><span class="r">$</span> cat ~/sobre-mi.txt</p>
-  <h1 class="reveal">Curiosidad con <span class="r">método</span>.</h1>
+  <p class="mono kicker"><span class="r">$</span> cat ~/.profile</p>
+  <h1 class="reveal">Curiosidad con <span class="r glitch" data-text="método">método</span></h1>
 
   <div class="ab">
-    <div class="ed reveal">
-      <div class="tbar"><i></i><i></i><i></i><span class="mono">sobre-mi.txt</span></div>
-      <div class="edb">
-        <div class="ln"><span class="no mono">01</span><p>Me mueve entender cómo funciona algo por dentro y descubrir qué pasa cuando se usa de una forma para la que no fue pensado. Esa costumbre me llevó a la seguridad ofensiva, y todavía es lo que me hace seguir buscando cuando todo parece estar en orden.</p></div>
-        <div class="ln"><span class="no mono">02</span><p>Vivo en la terminal. Automatizo lo que se repite, construyo mis propias herramientas en Python y Bash, y mantengo un pequeño laboratorio en casa donde pruebo ideas, desde mi propio DNS hasta configuraciones de red pensadas para la privacidad.</p></div>
-        <div class="ln"><span class="no mono">03</span><p>Me tomo en serio el OPSEC, compito en CTF por el gusto de resolver lo que no tiene una salida obvia, y creo que un hallazgo solo vale de verdad cuando se explica bien.</p></div>
-        <div class="ln eof"><span class="no mono">04</span><p class="mono"><span class="r">~</span> EOF</p></div>
-      </div>
-    </div>
-
-    <div class="side">
     <aside class="pf reveal">
       <div class="tbar"><i></i><i></i><i></i><span class="mono">~/.profile</span></div>
       <dl class="mono">
         <div><dt>usuario</dt><dd>montoy4d</dd></div>
         <div><dt>rol</dt><dd>Penetration Tester</dd></div>
         <div><dt>enfoque</dt><dd>Web · API · Infra</dd></div>
-        <div><dt>shell</dt><dd>bash · python</dd></div>
-        <div><dt>base</dt><dd>Ecuador</dd></div>
+        <div><dt>shell</dt><dd>bash · zsh · powershell</dd></div>
+        <div><dt>código</dt><dd>python · bash</dd></div>
+        <div><dt>sistema</dt><dd>Parrot OS · Kali</dd></div>
+        <div><dt>labs</dt><dd>Hack The Box · TryHackMe</dd></div>
+        <div><dt>uptime</dt><dd>1+ año de práctica</dd></div>
+        <div><dt>base</dt><dd>Ecuador · remoto</dd></div>
         <div><dt>idiomas</dt><dd>es · en técnico</dd></div>
         <div><dt>estado</dt><dd class="on"><b></b>disponible</dd></div>
       </dl>
@@ -36,22 +29,102 @@ description: "Quién está detrás de montoy4d."
       </div>
     </aside>
     <div class="live reveal">
-      <div class="lh mono"><span><b class="r">●</b> ~/sesion</span><em>en vivo</em></div>
-      <div class="lv mono" id="lv"></div>
-    </div>
+      <div class="tbar"><i></i><i></i><i></i><span class="mono">~/sesion</span><em class="mono"><b>●</b> en vivo</em></div>
+      <div class="lv mono" id="lv" aria-live="polite"></div>
+      <p class="lf mono" id="lf"># haz clic y escribe <b>help</b></p>
     </div>
   </div>
 </div>
 
 <script>
 (function(){
-  var box=document.getElementById('lv');if(!box)return;
-  var cmds=["nmap -sCV -p- objetivo","subfinder -d objetivo.com | httpx","ffuf -u https://objetivo.com/FUZZ -w wordlist","nuclei -u https://objetivo.com","gobuster dir -u https://objetivo.com -w wordlist","python3 recon.py --scope objetivo.com","john --wordlist=rockyou.txt hash.txt","./informe.sh --entregar"];
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,i=0;
-  function line(txt){var p=document.createElement('p');p.innerHTML='<span class="r">$</span> <span class="c"></span><span class="k"></span>';box.appendChild(p);while(box.children.length>2)box.removeChild(box.firstChild);return p;}
-  function run(){var p=line(),c=p.querySelector('.c'),k=p.querySelector('.k'),s=cmds[i++%cmds.length],j=0;
-    if(reduce){c.textContent=s;k.remove();return setTimeout(run,2500);}
-    (function type(){if(j<=s.length){c.textContent=s.slice(0,j++);setTimeout(type,38+Math.random()*40);}else{setTimeout(function(){k.remove();run();},1400);}})();}
-  run();
+  var box=document.getElementById('lv'),live=box&&box.parentNode,hint=document.getElementById('lf');if(!box)return;
+  var D={
+    mail:{{ site.email | jsonify }},
+    wa:{{ site.whatsapp | jsonify }},
+    cv:{{ '/assets/docs/cv.pdf' | relative_url | jsonify }},
+    certs:[{% for x in site.data.certificaciones.profesionales %}{{ x.nombre | append: ' · ' | append: x.estado | jsonify }},{% endfor %}{% for x in site.data.certificaciones.competencias %}{{ x.nombre | append: ' · ' | append: x.fecha | jsonify }},{% endfor %}],
+    url:{writeups:{{ '/writeups/' | relative_url | jsonify }},blog:{{ '/blog/' | relative_url | jsonify }},contacto:{{ '/#contacto' | relative_url | jsonify }}}
+  };
+  /* historias de la demo: [comando, [salidas]]  ·  clases: o = salida, w = hallazgo, ok = éxito */
+  var S=[
+    [["nmap -sV objetivo.com",[["o","80/tcp   open  http    nginx"],["o","443/tcp  open  https   nginx"]]],
+     ["ffuf -u https://objetivo.com/FUZZ -w wordlist",[["o","api/v1        [200]"],["o","admin         [403]"]]],
+     ["curl -s https://objetivo.com/api/v1/users/1002",[["o","200 OK · datos de otro usuario"],["w","[!] IDOR · severidad alta"]]],
+     ["./informe.sh --entregar",[["ok","✓ informe.pdf · evidencias y cómo corregirlo"]]]],
+    [["subfinder -d objetivo.com | httpx -silent",[["o","https://app.objetivo.com"],["o","https://staging.objetivo.com"]]],
+     ["curl -sI https://staging.objetivo.com/.git/",[["o","HTTP/1.1 200 OK"],["w","[!] repositorio .git expuesto · severidad alta"]]],
+     ["./informe.sh --entregar",[["ok","✓ informe.pdf · evidencias y cómo corregirlo"]]]],
+    [["nuclei -u https://objetivo.com -severity medium,high",[["o","[medium] cabeceras de seguridad ausentes"]]],
+     ["sqlmap -u \"https://objetivo.com/item?id=7\" --batch",[["o","el parámetro 'id' es inyectable"],["w","[!] inyección SQL · severidad crítica"]]],
+     ["./informe.sh --entregar",[["ok","✓ informe.pdf · evidencias y cómo corregirlo"]]],
+     ["./retest.sh objetivo.com",[["ok","✓ hallazgos corregidos · sin nuevas brechas"]]]]
+  ];
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mode='demo',timer=null,si=0,inp=null,hist=[],hi=0;
+  function trim(){while(box.children.length>1&&box.scrollHeight>box.clientHeight)box.removeChild(box.firstChild);}
+  function out(cls,html){var p=document.createElement('p');p.className=cls;p.innerHTML=html;box.insertBefore(p,inp?inp.parentNode:null);trim();return p;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
+  function later(fn,ms){timer=setTimeout(fn,reduce?Math.min(ms,600):ms);}
+
+  /* ---------- demo ---------- */
+  function play(steps,k){
+    if(mode!=='demo')return;
+    if(k>=steps.length){later(function(){box.innerHTML='';si++;play(S[si%S.length],0);},3200);return;}
+    var cmd=steps[k][0],outs=steps[k][1],p=out('',"<span class=\"r\">$</span> <span class=\"c\"></span><span class=\"k\"></span>"),c=p.querySelector('.c'),j=0;
+    (function type(){
+      if(mode!=='demo')return;
+      if(reduce||j>cmd.length){c.textContent=cmd;p.querySelector('.k').remove();
+        var n=0;(function pr(){if(mode!=='demo')return;if(n<outs.length){out(outs[n][0],esc(outs[n][1]));n++;later(pr,380);}else later(function(){play(steps,k+1);},1300);})();
+        return;}
+      c.textContent=cmd.slice(0,j++);timer=setTimeout(type,30+Math.random()*35);
+    })();
+  }
+
+  /* ---------- modo interactivo ---------- */
+  var C={
+    help:function(){return[["o","whoami     quién soy"],["o","servicios  qué puedo hacer por tu proyecto"],["o","certs      certificaciones y competencias"],["o","contacto   cómo escribirme"],["o","cv         descargar mi hoja de vida"],["o","writeups   ir a mis writeups"],["o","blog       ir al blog"],["o","clear      limpiar la pantalla"],["o","exit       volver a la demo"]];},
+    whoami:function(){return[["o","montoy4d · Penetration Tester"],["o","Seguridad ofensiva en aplicaciones web y API."]];},
+    servicios:function(){return[["o","01  Mapeo de exposición externa"],["o","02  Pentest web y API"],["o","03  Re-test de correcciones"],["o","04  Automatización y extracción de datos"]];},
+    certs:function(){return D.certs.map(function(x){return["o",x];});},
+    contacto:function(){return[["ok",'WhatsApp  <a href="https://wa.me/'+D.wa+'">+'+D.wa+'</a>'],["ok",'Correo    <a href="mailto:'+D.mail+'">'+D.mail+'</a>']];},
+    cv:function(){var a=document.createElement('a');a.href=D.cv;a.download='';document.body.appendChild(a);a.click();a.remove();return[["ok","✓ descargando cv.pdf"]];},
+    writeups:function(){setTimeout(function(){location.href=D.url.writeups;},600);return[["o","cd ~/writeups …"]];},
+    blog:function(){setTimeout(function(){location.href=D.url.blog;},600);return[["o","cd ~/blog …"]];},
+    ls:function(){return[["o","servicios  certs  contacto  cv  writeups  blog"]];},
+    sudo:function(){return[["w","montoy4d no está en el archivo sudoers. Este incidente será reportado."]];},
+    clear:function(){box.innerHTML='';box.appendChild(inp.parentNode);return[];},
+    exit:function(){stop();return null;}
+  };
+  C.servicio=C.servicios;C.contact=C.contacto;C.ayuda=C.help;C.certificaciones=C.certs;
+  var HACK=/^(nmap|ffuf|sqlmap|nuclei|hydra|curl|gobuster|subfinder|nikto|msfconsole)\b/;
+  function run(raw){
+    var v=raw.trim();out('',"<span class=\"r\">$</span> "+esc(raw));
+    if(!v)return;hist.push(v);hi=hist.length;
+    var name=v.split(/\s+/)[0].toLowerCase(),res;
+    if(/^rm\s+-rf/.test(v))res=[["w","Buen intento."]];
+    else if(HACK.test(name))res=[["w","Solo con autorización por escrito."],["o","Escribe contacto y lo hablamos."]];
+    else if(C[name])res=C[name]();
+    else res=[["o","zsh: command not found: "+esc(name)],["o","prueba con help"]];
+    if(res)res.forEach(function(r){out(r[0],r[1]);});
+  }
+  function start(){
+    if(mode==='shell'){inp.focus();return;}
+    mode='shell';clearTimeout(timer);box.innerHTML='';
+    var p=document.createElement('p');p.className='in';p.innerHTML='<span class="r">$</span> ';
+    inp=document.createElement('input');inp.type='text';inp.setAttribute('aria-label','Comando');inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');
+    p.appendChild(inp);box.appendChild(p);
+    out('ok','Modo interactivo · escribe help para ver los comandos');
+    hint.innerHTML='# escribe <b>exit</b> para volver a la demo';live.classList.add('on');
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=inp.value;inp.value='';run(v);}
+      else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];}e.preventDefault();}
+      else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi];}else{hi=hist.length;inp.value='';}e.preventDefault();}
+      else if(e.key==='l'&&e.ctrlKey){C.clear();e.preventDefault();}
+    });
+    inp.focus();
+  }
+  function stop(){mode='demo';inp=null;box.innerHTML='';live.classList.remove('on');hint.innerHTML='# haz clic y escribe <b>help</b>';later(function(){play(S[si%S.length],0);},500);}
+  live.addEventListener('click',function(e){if(e.target.closest('a'))return;start();});
+  play(S[0],0);
 })();
 </script>

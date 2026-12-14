@@ -7,10 +7,10 @@
 ### Penetration Tester · Seguridad Ofensiva
 **Tu aplicación, vista por un atacante.**
 
-[![Sitio](https://img.shields.io/badge/montoy4d.github.io-0f0f11?style=for-the-badge&logo=githubpages&logoColor=e0343f)](https://montoy4d.github.io)
-[![Writeups](https://img.shields.io/badge/Writeups-0f0f11?style=for-the-badge&logo=gitbook&logoColor=e0343f)](https://montoy4d.github.io/writeups/)
-[![Blog](https://img.shields.io/badge/Blog-0f0f11?style=for-the-badge&logo=rss&logoColor=e0343f)](https://montoy4d.github.io/blog/)
-[![CV](https://img.shields.io/badge/CV-0f0f11?style=for-the-badge&logo=readme&logoColor=e0343f)](https://montoy4d.github.io/assets/docs/CV-Adrian-Montoya.pdf)
+[![Sitio](https://img.shields.io/badge/montoy4d.com-0f0f11?style=for-the-badge&logo=githubpages&logoColor=e0343f)](https://montoy4d.com)
+[![Writeups](https://img.shields.io/badge/Writeups-0f0f11?style=for-the-badge&logo=gitbook&logoColor=e0343f)](https://montoy4d.com/writeups/)
+[![Blog](https://img.shields.io/badge/Blog-0f0f11?style=for-the-badge&logo=rss&logoColor=e0343f)](https://montoy4d.com/blog/)
+[![CV](https://img.shields.io/badge/CV-0f0f11?style=for-the-badge&logo=readme&logoColor=e0343f)](https://montoy4d.com/assets/docs/CV-Adrian-Montoya.pdf)
 
 </div>
 
@@ -29,9 +29,9 @@
 
 | | Sección | Contenido |
 |:-:|---|---|
-| 📝 | [**Writeups**](https://montoy4d.github.io/writeups/) | Laboratorios, máquinas y CTF resueltos paso a paso |
-| 💬 | [**Blog**](https://montoy4d.github.io/blog/) | Ideas y actualidad sobre ciberseguridad, tecnología y privacidad |
-| 🧪 | [**Proyectos**](https://montoy4d.github.io/proyectos/) | Herramientas, automatizaciones e investigaciones propias |
+| 📝 | [**Writeups**](https://montoy4d.com/writeups/) | Laboratorios, máquinas y CTF resueltos paso a paso |
+| 💬 | [**Blog**](https://montoy4d.com/blog/) | Ideas y actualidad sobre ciberseguridad, tecnología y privacidad |
+| 🧪 | [**Proyectos**](https://montoy4d.com/proyectos/) | Herramientas, automatizaciones e investigaciones propias |
 
 ### `$ cat ~/logros.txt`
 

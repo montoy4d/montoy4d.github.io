@@ -325,3 +325,14 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 .gar li:before{content:"✓";color:var(--red);font-size:13px}
 .contact>div:first-child .lead{margin-bottom:22px}
 @media (min-width:821px){.contact{align-items:stretch}.contact>div:first-child{display:flex;flex-direction:column}.contact>div:first-child .kicker{margin-top:-5px}.contact>div:first-child .gar{margin-top:auto;margin-bottom:-11px}}
+/* pie: una línea */
+.foot{padding:26px 0}
+.fgrid{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fb{display:flex;align-items:center;gap:18px}
+.fb .brand{font-size:15px}
+.fb .cp{font-size:13px;color:#6a6a73}
+.soc{gap:8px}
+.soc a{height:38px;padding:0 14px;border-radius:10px;color:#8d8d96}
+.soc svg{width:17px;height:17px;color:currentColor;transition:color .2s}
+.soc a:hover{color:var(--tx);border-color:rgba(224,52,63,.5)}
+.soc a:hover svg{color:var(--red)}

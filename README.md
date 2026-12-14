@@ -4,7 +4,7 @@
 
 <code>root@montoy4d:~# whoami</code>
 
-### Penetration Tester · Seguridad Ofensiva
+### Seguridad Ofensiva
 **Tu aplicación, vista por un atacante.**
 
 [![Sitio](https://img.shields.io/badge/montoy4d.com-0f0f11?style=for-the-badge&logo=githubpages&logoColor=e0343f)](https://montoy4d.com)

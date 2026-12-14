@@ -10,7 +10,7 @@
 [![Sitio](https://img.shields.io/badge/montoy4d.com-0f0f11?style=for-the-badge&logo=githubpages&logoColor=e0343f)](https://montoy4d.com)
 [![Writeups](https://img.shields.io/badge/Writeups-0f0f11?style=for-the-badge&logo=gitbook&logoColor=e0343f)](https://montoy4d.com/writeups/)
 [![Blog](https://img.shields.io/badge/Blog-0f0f11?style=for-the-badge&logo=rss&logoColor=e0343f)](https://montoy4d.com/blog/)
-[![CV](https://img.shields.io/badge/CV-0f0f11?style=for-the-badge&logo=readme&logoColor=e0343f)](https://montoy4d.com/assets/docs/CV-Adrian-Montoya.pdf)
+[![CV](https://img.shields.io/badge/CV-0f0f11?style=for-the-badge&logo=readme&logoColor=e0343f)](https://montoy4d.com/assets/docs/cv.pdf)
 
 </div>
 

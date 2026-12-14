@@ -27,6 +27,7 @@ a:hover{color:var(--red)}
 .hero{padding:96px 0 72px}
 .prompt{font-family:var(--mono);color:var(--mut);font-size:16px}
 .prompt .cur{display:inline-block;width:10px;height:20px;background:var(--red);vertical-align:-4px;margin-left:6px;animation:b 1.1s steps(1) infinite}
+h1 .cur{display:inline-block;width:.36em;height:.74em;background:var(--red);vertical-align:-.02em;margin-left:.1em;animation:b 1.1s steps(1) infinite}
 @keyframes b{50%{opacity:0}}
 h1{font-size:clamp(40px,6.4vw,72px);line-height:1.04;letter-spacing:-1.5px;margin:22px 0 20px;font-weight:800}
 .lead{font-size:20px;color:#b6b6be;max-width:680px;margin:0 0 34px}

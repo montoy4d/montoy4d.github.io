@@ -14,9 +14,8 @@
   els.forEach(function(e){io.observe(e)});
   document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--x',(ev.clientX-r.left)+'px');c.style.setProperty('--y',(ev.clientY-r.top)+'px');});});
   var t=document.querySelector('[data-type]');
-  if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var s=t.getAttribute('data-type'),i=0;t.textContent='';(function k(){if(i<=s.length){t.textContent=s.slice(0,i++);setTimeout(k,i<3?380:85);}})();}
+  if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var s=t.getAttribute('data-type'),i=0;t.textContent='';(function k(){if(i<=s.length){t.textContent=s.slice(0,i++);setTimeout(k,i<3?380:85);}else{var c=document.querySelector('.prompt .cur');if(c&&document.querySelector('h1 .cur'))setTimeout(function(){c.remove()},350);}})();}
 })();
 </script>
-<script data-goatcounter="https://montoy4d.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

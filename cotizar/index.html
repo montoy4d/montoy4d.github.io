@@ -5,7 +5,7 @@ description: "Cuéntame sobre tu proyecto y recibe una cotización a medida."
 ---
 {%- comment -%}
   Formulario de alcance. No se guarda nada: el mensaje se arma en el navegador y se envía por WhatsApp.
-  Enlace directo a un servicio: /cotizar/?s=pentest · ?s=exposicion · ?s=automatizacion
+  Enlace directo a un servicio: /cotizar/?s=pentest · ?s=exposicion · ?s=automatizacion · ?s=retest
   Cada pregunta es un <div class="q" data-q="Etiqueta en el mensaje">. Las obligatorias llevan data-req.
 {%- endcomment -%}
 <div class="wrap page wide qt">
@@ -19,6 +19,7 @@ description: "Cuéntame sobre tu proyecto y recibe una cotización a medida."
       <label><input type="radio" name="svc" value="pentest"><span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12L6 24l11 12M31 12l11 12-11 12M27 9l-6 30"/></svg><b>Pentest web y API</b><small>Incluye re-test de correcciones</small></span></label>
       <label><input type="radio" name="svc" value="exposicion"><span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="M24 24L37 11"/></svg><b>Mapeo de exposición externa</b><small>Lo que tu empresa expone en internet</small></span></label>
       <label><input type="radio" name="svc" value="automatizacion"><span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="3"/><path d="M13 19l7 5-7 5M24 30h10"/></svg><b>Automatización y extracción de datos</b><small>Scripts que hacen el trabajo repetitivo</small></span></label>
+      <label><input type="radio" name="svc" value="retest"><span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24a16 16 0 1 1-5-11.6"/><path d="M40 6v8h-8"/><path d="M18 24l4 4 8-8"/></svg><b>Re-test de correcciones</b><small>Verifico que lo reportado quedó corregido</small></span></label>
     </div>
     <p class="err" id="e-svc">Elige un servicio para continuar.</p>
 
@@ -57,6 +58,18 @@ description: "Cuéntame sobre tu proyecto y recibe una cotización a medida."
       <div class="q" data-q="Permiso sobre los datos" data-req><p class="ql">¿El sistema o los datos son tuyos o tienes permiso para usarlos?</p><div class="opts"><label><input type="radio" name="a4" value="Sí"><span>Sí</span></label><label><input type="radio" name="a4" value="No estoy seguro"><span>No estoy seguro</span></label></div></div>
       <div class="q" data-q="Resultado esperado" data-req><p class="ql">¿Qué resultado esperas? <em>Puedes marcar varios</em></p><div class="opts"><label><input type="checkbox" name="a5" value="Excel"><span>Excel</span></label><label><input type="checkbox" name="a5" value="Reporte PDF"><span>Reporte PDF</span></label><label><input type="checkbox" name="a5" value="Alertas"><span>Alertas</span></label><label><input type="checkbox" name="a5" value="Panel de datos"><span>Panel de datos</span></label><label><input type="checkbox" name="a5" value="Otro"><span>Otro</span></label></div></div>
       <div class="q" data-q="Frecuencia de ejecución" data-req><p class="ql">¿Cada cuánto debería ejecutarse?</p><div class="opts"><label><input type="radio" name="a6" value="Una vez"><span>Una vez</span></label><label><input type="radio" name="a6" value="Diario"><span>Diario</span></label><label><input type="radio" name="a6" value="Semanal"><span>Semanal</span></label><label><input type="radio" name="a6" value="En tiempo real"><span>En tiempo real</span></label></div></div>
+    </fieldset>
+
+    <!-- ===== Re-test de correcciones ===== -->
+    <fieldset class="fs" data-svc="retest" data-name="Re-test de correcciones" hidden>
+      <p class="st mono"><span>02</span> Sobre la revisión anterior</p>
+      <div class="q" data-q="Revisión original hecha por" data-req><p class="ql">¿Quién hizo la revisión de seguridad original?</p><div class="opts"><label><input type="radio" name="r1" value="Adrián Montoya"><span>Tú, Adrián</span></label><label><input type="radio" name="r1" value="Otro proveedor"><span>Otro proveedor</span></label><label><input type="radio" name="r1" value="Equipo interno"><span>Nuestro equipo interno</span></label></div></div>
+      <div class="q" data-q="URL o sistema" data-req><label class="ql" for="r2">Dirección de la aplicación o sistema</label><input id="r2" type="text" placeholder="https://tuapp.com"></div>
+      <div class="q" data-q="Antigüedad del informe" data-req><p class="ql">¿Hace cuánto se entregó el informe?</p><div class="opts"><label><input type="radio" name="r3" value="Menos de 3 meses"><span>Menos de 3 meses</span></label><label><input type="radio" name="r3" value="3 a 6 meses"><span>3 a 6 meses</span></label><label><input type="radio" name="r3" value="6 a 12 meses"><span>6 a 12 meses</span></label><label><input type="radio" name="r3" value="Más de 1 año"><span>Más de 1 año</span></label></div></div>
+      <div class="q" data-q="Hallazgos a verificar" data-req><p class="ql">¿Cuántos hallazgos quieres verificar? <em>Aproximado</em></p><div class="opts"><label><input type="radio" name="r4" value="1 a 5"><span>1 a 5</span></label><label><input type="radio" name="r4" value="6 a 10"><span>6 a 10</span></label><label><input type="radio" name="r4" value="11 a 20"><span>11 a 20</span></label><label><input type="radio" name="r4" value="Más de 20"><span>Más de 20</span></label><label><input type="radio" name="r4" value="No estoy seguro"><span>No estoy seguro</span></label></div></div>
+      <div class="q" data-q="Cambios desde el informe" data-req><p class="ql">¿El sistema cambió desde entonces?</p><div class="opts"><label><input type="radio" name="r5" value="No"><span>No</span></label><label><input type="radio" name="r5" value="Algunas funciones nuevas"><span>Algunas funciones nuevas</span></label><label><input type="radio" name="r5" value="Cambios grandes o migración"><span>Cambios grandes o migración</span></label><label><input type="radio" name="r5" value="No sé"><span>No sé</span></label></div></div>
+      <div class="q" data-q="Entorno de la verificación" data-req><p class="ql">¿Dónde se haría la verificación?</p><div class="opts"><label><input type="radio" name="r6" value="Producción"><span>Producción</span></label><label><input type="radio" name="r6" value="Entorno de pruebas"><span>Entorno de pruebas</span></label><label><input type="radio" name="r6" value="No sé"><span>No sé</span></label></div></div>
+      <div class="q" data-q="Compartir informe original" data-req><p class="ql">¿Podrías compartir el informe original? <em>Siempre después de firmar un acuerdo de confidencialidad</em></p><div class="opts"><label><input type="radio" name="r7" value="Sí"><span>Sí</span></label><label><input type="radio" name="r7" value="Prefiero conversarlo primero"><span>Prefiero conversarlo primero</span></label></div></div>
     </fieldset>
 
     <!-- ===== Datos de contacto ===== -->
@@ -121,7 +134,7 @@ description: "Cuéntame sobre tu proyecto y recibe una cotización a medida."
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
   });
   /* enlace directo: /cotizar/?s=pentest */
-  var m=location.search.match(/[?&]s=(pentest|exposicion|automatizacion)/);
+  var m=location.search.match(/[?&]s=(pentest|exposicion|automatizacion|retest)/);
   if(m){var r=f.querySelector('input[name=svc][value="'+m[1]+'"]');r.checked=true;pick(m[1]);}
 })();
 </script>

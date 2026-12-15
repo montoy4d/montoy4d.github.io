@@ -249,7 +249,7 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 @keyframes fl2{50%{transform:translateY(-8px)}}
 .d1 img{width:66px;margin:32px 0 18px;filter:brightness(1.15) drop-shadow(0 10px 14px rgba(0,0,0,.6))}
 .d1 h4{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;line-height:1.2;white-space:nowrap}
-.sub2{margin:6px 0 0;font-size:10.5px;color:#9a9aa3;font-weight:600}.sub2 span{color:var(--red)}
+.sub2{margin:7px 0 0;font-size:8.5px;letter-spacing:.9px;text-transform:uppercase;color:#9a9aa3;font-weight:600}.sub2 span{color:var(--red)}
 .d1 dl{margin:26px 0 0;width:100%;text-align:left;font-size:10px}
 .d1 dl div{display:flex;gap:8px;padding:3px 0}
 .d1 dt{font-weight:700;color:#d8d8dc;min-width:56px}

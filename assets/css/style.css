@@ -406,3 +406,8 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 .brand.logo img{height:20px;width:auto;filter:brightness(1.75) saturate(1.1)}
 .brand.logo i{width:2px;height:19px;margin-left:-6px;background:var(--red);animation:b 1.1s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){.brand.logo i{animation:none}}
+/* servicio destacado: pentest web y API */
+.card.feat{background:linear-gradient(160deg,rgba(224,52,63,.16),rgba(224,52,63,.02) 60%),rgba(21,21,24,.8);border-color:rgba(224,52,63,.4)}
+.card.feat:hover{border-color:rgba(224,52,63,.7)}
+.card .bdg{position:absolute;top:22px;right:22px;z-index:2;font-size:12px;letter-spacing:.4px;color:#fff;background:rgba(224,52,63,.85);padding:5px 10px;border-radius:6px}
+@media (max-width:520px){.card .bdg{position:static;align-self:flex-start;margin-bottom:16px}}

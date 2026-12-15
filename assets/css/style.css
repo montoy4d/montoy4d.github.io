@@ -336,3 +336,43 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 .soc svg{width:17px;height:17px;color:currentColor;transition:color .2s}
 .soc a:hover{color:var(--tx);border-color:rgba(224,52,63,.5)}
 .soc a:hover svg{color:var(--red)}
+/* cotizar */
+.qt{max-width:820px}
+.qt .st{display:flex;align-items:center;gap:12px;margin:46px 0 18px;font-size:13px;letter-spacing:.5px;color:var(--mut)}
+.qt .st span{color:var(--red)}
+.qt .st:after{content:"";flex:1;height:1px;background:var(--line)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc label{cursor:pointer}
+.svc input,.opts input{position:absolute;opacity:0;pointer-events:none}
+.svc span{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);transition:border-color .2s,background .2s}
+.svc svg{width:26px;height:26px;color:var(--mut);margin-bottom:6px;transition:color .2s}
+.svc b{font-size:16px;line-height:1.3}
+.svc small{font-size:13.5px;color:var(--mut);line-height:1.45}
+.svc label:hover span{border-color:#3a3a42}
+.svc input:checked+span{border-color:var(--red);background:rgba(224,52,63,.06)}
+.svc input:checked+span svg{color:var(--red)}
+.svc input:focus-visible+span,.opts input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.fs{border:0;margin:0;padding:0;min-width:0}
+.q{margin-bottom:22px}
+.ql{display:block;margin:0 0 9px;font-size:15px;font-weight:500;color:var(--tx)}
+.ql em,.opts em{font-style:normal;color:var(--mut);font-weight:400;font-size:13px;margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer}
+.opts span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;font-size:14.5px;color:#cfcfd6;transition:border-color .2s,color .2s,background .2s}
+.opts label:hover span{border-color:#3a3a42}
+.opts input:checked+span{border-color:var(--red);color:var(--tx);background:rgba(224,52,63,.08)}
+.qt input[type=text],.qt input[type=email],.qt textarea{width:100%;box-sizing:border-box;padding:11px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--tx);font:15px/1.5 var(--sans);outline:0;transition:border-color .2s}
+.qt textarea{resize:vertical;min-height:84px}
+.qt input::placeholder,.qt textarea::placeholder{color:#5c5c66}
+.qt input[type=text]:focus,.qt input[type=email]:focus,.qt textarea:focus{border-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.q.bad .ql{color:#ff6b74}
+.q.bad input[type=text],.q.bad input[type=email],.q.bad textarea,.q.bad .opts span{border-color:rgba(255,107,116,.6)}
+.err{display:none;margin:-6px 0 16px;color:#ff6b74;font-size:14px}
+.err.on{display:block}
+#e-svc{margin-top:12px}
+.note{display:flex;gap:12px;align-items:flex-start;margin:8px 0 22px;padding:14px 16px;border:1px dashed #2f2f36;border-radius:10px;font-size:13.5px;line-height:1.55;color:var(--mut)}
+.note svg{flex:none;width:18px;height:18px;color:var(--red);margin-top:1px}
+.send{display:inline-flex;align-items:center;gap:10px;font:600 16px var(--sans);cursor:pointer}
+.send svg{width:18px;height:18px}
+@media (max-width:820px){.svc{grid-template-columns:1fr}.svc span{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;padding:16px}.svc svg{margin:0}.svc small{flex-basis:100%;padding-left:38px}.two{grid-template-columns:1fr}.send{width:100%;justify-content:center}}

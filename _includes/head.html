@@ -7,6 +7,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/img/favicon-180.png' | relative_url }}">
 <meta name="theme-color" content="#0f0f11">
-<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+<title>{% if page.ref == "home" %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+{%- if alt_real %}
+{%- if L == 'es' %}{% assign u_es = page.url %}{% assign u_en = alt %}{% else %}{% assign u_es = alt %}{% assign u_en = page.url %}{% endif %}
+<link rel="alternate" hreflang="es" href="{{ u_es | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ u_en | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ u_es | absolute_url }}">
+{%- endif %}
 {% seo title=false %}
 {% feed_meta %}

@@ -1,0 +1,144 @@
+---
+layout: default
+ref: quote
+title: "Get a quote"
+description: "Tell me about your project and get a tailored quote."
+---
+{%- comment -%}
+  Versión en inglés del formulario. No se guarda nada: el mensaje se arma en el navegador
+  y se envía por correo (opción principal) o por WhatsApp.
+  Enlace directo a un servicio: /en/quote/?s=pentest · ?s=exposicion · ?s=automatizacion · ?s=retest
+{%- endcomment -%}
+<div class="wrap page wide qt">
+  <p class="mono kicker"><span class="r">$</span> ./quote</p>
+  <h1>Tell me about your project</h1>
+  <p class="lead">A few quick questions so I can understand what you need and prepare a tailored proposal. When you finish, your answers reach me directly by email or WhatsApp.</p>
+
+  <form id="qf" novalidate>
+    <p class="st mono"><span>01</span> Which service do you need?</p>
+    <div class="svc" role="radiogroup" aria-label="Service">
+      <label><input type="radio" name="svc" value="pentest"><span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12L6 24l11 12M31 12l11 12-11 12M27 9l-6 30"/></svg><b>Web and API pentest</b><small>Fix re-test included</small></span></label>
+      <label><input type="radio" name="svc" value="exposicion"><span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="M24 24L37 11"/></svg><b>External exposure mapping</b><small>What your company exposes online</small></span></label>
+      <label><input type="radio" name="svc" value="automatizacion"><span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="3"/><path d="M13 19l7 5-7 5M24 30h10"/></svg><b>Automation and data extraction</b><small>Scripts that do the repetitive work</small></span></label>
+      <label><input type="radio" name="svc" value="retest"><span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24a16 16 0 1 1-5-11.6"/><path d="M40 6v8h-8"/><path d="M18 24l4 4 8-8"/></svg><b>Fix verification re-test</b><small>I verify that reported issues were fixed</small></span></label>
+    </div>
+    <p class="err" id="e-svc">Choose a service to continue.</p>
+
+    <!-- ===== Web and API pentest ===== -->
+    <fieldset class="fs" data-svc="pentest" data-name="Web and API pentest" hidden>
+      <p class="st mono"><span>02</span> About your application</p>
+      <div class="q" data-q="Scope" data-req><p class="ql">What should I test?</p><div class="opts"><label><input type="radio" name="p1" value="Web application"><span>Web application</span></label><label><input type="radio" name="p1" value="API"><span>API</span></label><label><input type="radio" name="p1" value="Both"><span>Both</span></label></div></div>
+      <div class="q" data-q="URL or domain" data-req><label class="ql" for="p2">Application URL</label><input id="p2" type="text" placeholder="https://yourapp.com" autocomplete="url"></div>
+      <div class="q" data-q="What the app does" data-req><label class="ql" for="p3">What does the application do?</label><input id="p3" type="text" placeholder="E.g. bookings, online store, internal system"></div>
+      <div class="q" data-q="Login" data-req><p class="ql">Does it have a login?</p><div class="opts"><label><input type="radio" name="p4" value="No"><span>No</span></label><label><input type="radio" name="p4" value="Yes" data-show="p4r p4t"><span>Yes</span></label></div></div>
+      <div class="q" data-q="User types" id="p4r" hidden><label class="ql" for="p4b">What user types are there?</label><input id="p4b" type="text" placeholder="E.g. customer, admin"></div>
+      <div class="q" data-q="Test type" id="p4t" hidden><p class="ql">How would you like the test to be done?</p><div class="opts"><label><input type="radio" name="p4c" value="Black box, no accounts"><span>Black box <em>no accounts, like an external attacker</em></span></label><label><input type="radio" name="p4c" value="Gray box, with test accounts"><span>Gray box <em>with test accounts you provide</em></span></label><label><input type="radio" name="p4c" value="Recommend the best option"><span>Not sure <em>recommend the best option</em></span></label></div></div>
+      <div class="q" data-q="Size" data-req><p class="ql">Approximate size</p><div class="opts"><label><input type="radio" name="p5" value="Small (fewer than 10 sections)"><span>Small <em>fewer than 10 sections</em></span></label><label><input type="radio" name="p5" value="Medium (10–30 sections)"><span>Medium <em>10–30</em></span></label><label><input type="radio" name="p5" value="Large (more than 30 sections)"><span>Large <em>more than 30</em></span></label></div></div>
+      <div class="q" data-q="Sensitive data" data-req><p class="ql">Does it handle sensitive data? <em>Select all that apply</em></p><div class="opts"><label><input type="checkbox" name="p6" value="Payments"><span>Payments</span></label><label><input type="checkbox" name="p6" value="Personal data"><span>Personal data</span></label><label><input type="checkbox" name="p6" value="Health or financial data"><span>Health or financial data</span></label><label><input type="checkbox" name="p6" value="None" data-only><span>None</span></label></div></div>
+      <div class="q" data-q="Technologies"><label class="ql" for="p7">Technologies, if you know them <em>optional</em></label><input id="p7" type="text" placeholder="E.g. Supabase, Firebase, WordPress, Laravel"></div>
+      <div class="q" data-q="Test environment" data-req><p class="ql">Where would the test take place?</p><div class="opts"><label><input type="radio" name="p8" value="Production"><span>Production</span></label><label><input type="radio" name="p8" value="Staging environment"><span>Staging environment</span></label><label><input type="radio" name="p8" value="Not sure"><span>Not sure</span></label></div></div>
+      <div class="q" data-q="Previous review" data-req><p class="ql">Has it been reviewed before?</p><div class="opts"><label><input type="radio" name="p9" value="No"><span>No</span></label><label><input type="radio" name="p9" value="Yes, I want to verify the fixes (re-test)"><span>Yes, I want to verify the fixes <em>re-test</em></span></label></div></div>
+    </fieldset>
+
+    <!-- ===== External exposure mapping ===== -->
+    <fieldset class="fs" data-svc="exposicion" data-name="External exposure mapping" hidden>
+      <p class="st mono"><span>02</span> About your company</p>
+      <div class="q" data-q="Domains" data-req><label class="ql" for="x1">Your company's main domains</label><input id="x1" type="text" placeholder="yourcompany.com, otherdomain.com"></div>
+      <div class="q" data-q="Known systems" data-req><p class="ql">Do you know of other exposed systems? <em>Select all that apply</em></p><div class="opts"><label><input type="checkbox" name="x2" value="Email"><span>Email</span></label><label><input type="checkbox" name="x2" value="VPN"><span>VPN</span></label><label><input type="checkbox" name="x2" value="Admin panels"><span>Admin panels</span></label><label><input type="checkbox" name="x2" value="Others"><span>Others</span></label><label><input type="checkbox" name="x2" value="Not sure" data-only><span>Not sure</span></label></div></div>
+      <div class="q" data-q="Hosting" data-req><p class="ql">Where is it hosted? <em>Select all that apply</em></p><div class="opts"><label><input type="checkbox" name="x3" value="Cloud (AWS, Azure, Google)"><span>Cloud <em>AWS, Azure, Google</em></span></label><label><input type="checkbox" name="x3" value="Shared hosting or cPanel"><span>Shared hosting <em>cPanel</em></span></label><label><input type="checkbox" name="x3" value="Own servers"><span>Own servers</span></label><label><input type="checkbox" name="x3" value="Not sure" data-only><span>Not sure</span></label></div></div>
+      <div class="q" data-q="Organization size" data-req><p class="ql">Organization size</p><div class="opts"><label><input type="radio" name="x4" value="1–10 people"><span>1–10</span></label><label><input type="radio" name="x4" value="11–50 people"><span>11–50</span></label><label><input type="radio" name="x4" value="51–200 people"><span>51–200</span></label><label><input type="radio" name="x4" value="More than 200 people"><span>200+</span></label></div></div>
+      <div class="q" data-q="Main concern" data-req><p class="ql">What worries you most? <em>Select all that apply</em></p><div class="opts"><label><input type="checkbox" name="x5" value="Forgotten systems"><span>Forgotten systems</span></label><label><input type="checkbox" name="x5" value="Exposed data"><span>Exposed data</span></label><label><input type="checkbox" name="x5" value="Leaked emails or credentials"><span>Leaked emails or credentials</span></label><label><input type="checkbox" name="x5" value="All of it" data-only><span>All of it</span></label></div></div>
+      <div class="q" data-q="Public breach search" data-req><p class="ql">Include a search for company emails in public data breaches?</p><div class="opts"><label><input type="radio" name="x6" value="Yes"><span>Yes</span></label><label><input type="radio" name="x6" value="No"><span>No</span></label></div></div>
+    </fieldset>
+
+    <!-- ===== Automation and data extraction ===== -->
+    <fieldset class="fs" data-svc="automatizacion" data-name="Automation and data extraction" hidden>
+      <p class="st mono"><span>02</span> About the task</p>
+      <div class="q" data-q="Task to automate" data-req><label class="ql" for="a1">Which task do you want to automate? <em>Tell me how you do it today</em></label><textarea id="a1" rows="3" placeholder="E.g. every Monday I download reports from a web system and copy them into Excel"></textarea></div>
+      <div class="q" data-q="Current frequency and time" data-req><label class="ql" for="a2">How often is it done and how long does it take?</label><input id="a2" type="text" placeholder="E.g. weekly, about 3 hours"></div>
+      <div class="q" data-q="Data sources" data-req><p class="ql">Where does the data come from? <em>Select all that apply</em></p><div class="opts"><label><input type="checkbox" name="a3" value="Web system"><span>Web system</span></label><label><input type="checkbox" name="a3" value="Excel"><span>Excel</span></label><label><input type="checkbox" name="a3" value="Email"><span>Email</span></label><label><input type="checkbox" name="a3" value="Database"><span>Database</span></label><label><input type="checkbox" name="a3" value="API"><span>API</span></label><label><input type="checkbox" name="a3" value="Other"><span>Other</span></label></div></div>
+      <div class="q" data-q="Permission over the data" data-req><p class="ql">Do you own the system or data, or have permission to use them?</p><div class="opts"><label><input type="radio" name="a4" value="Yes"><span>Yes</span></label><label><input type="radio" name="a4" value="Not sure"><span>Not sure</span></label></div></div>
+      <div class="q" data-q="Expected output" data-req><p class="ql">What output do you expect? <em>Select all that apply</em></p><div class="opts"><label><input type="checkbox" name="a5" value="Excel"><span>Excel</span></label><label><input type="checkbox" name="a5" value="PDF report"><span>PDF report</span></label><label><input type="checkbox" name="a5" value="Alerts"><span>Alerts</span></label><label><input type="checkbox" name="a5" value="Dashboard"><span>Dashboard</span></label><label><input type="checkbox" name="a5" value="Other"><span>Other</span></label></div></div>
+      <div class="q" data-q="Run frequency" data-req><p class="ql">How often should it run?</p><div class="opts"><label><input type="radio" name="a6" value="Once"><span>Once</span></label><label><input type="radio" name="a6" value="Daily"><span>Daily</span></label><label><input type="radio" name="a6" value="Weekly"><span>Weekly</span></label><label><input type="radio" name="a6" value="Real time"><span>Real time</span></label></div></div>
+    </fieldset>
+
+    <!-- ===== Fix verification re-test ===== -->
+    <fieldset class="fs" data-svc="retest" data-name="Fix verification re-test" hidden>
+      <p class="st mono"><span>02</span> About the previous assessment</p>
+      <div class="q" data-q="Original assessment by" data-req><p class="ql">Who performed the original security assessment?</p><div class="opts"><label><input type="radio" name="r1" value="Adrián Montoya"><span>You, Adrián</span></label><label><input type="radio" name="r1" value="Another provider"><span>Another provider</span></label><label><input type="radio" name="r1" value="Internal team"><span>Our internal team</span></label></div></div>
+      <div class="q" data-q="URL or system" data-req><label class="ql" for="r2">Application or system URL</label><input id="r2" type="text" placeholder="https://yourapp.com"></div>
+      <div class="q" data-q="Report age" data-req><p class="ql">How long ago was the report delivered?</p><div class="opts"><label><input type="radio" name="r3" value="Less than 3 months"><span>Less than 3 months</span></label><label><input type="radio" name="r3" value="3 to 6 months"><span>3 to 6 months</span></label><label><input type="radio" name="r3" value="6 to 12 months"><span>6 to 12 months</span></label><label><input type="radio" name="r3" value="More than 1 year"><span>More than 1 year</span></label></div></div>
+      <div class="q" data-q="Findings to verify" data-req><p class="ql">How many findings do you want to verify? <em>Approximate</em></p><div class="opts"><label><input type="radio" name="r4" value="1 to 5"><span>1 to 5</span></label><label><input type="radio" name="r4" value="6 to 10"><span>6 to 10</span></label><label><input type="radio" name="r4" value="11 to 20"><span>11 to 20</span></label><label><input type="radio" name="r4" value="More than 20"><span>More than 20</span></label><label><input type="radio" name="r4" value="Not sure"><span>Not sure</span></label></div></div>
+      <div class="q" data-q="Changes since the report" data-req><p class="ql">Has the system changed since then?</p><div class="opts"><label><input type="radio" name="r5" value="No"><span>No</span></label><label><input type="radio" name="r5" value="Some new features"><span>Some new features</span></label><label><input type="radio" name="r5" value="Major changes or migration"><span>Major changes or migration</span></label><label><input type="radio" name="r5" value="Not sure"><span>Not sure</span></label></div></div>
+      <div class="q" data-q="Verification environment" data-req><p class="ql">Where would the verification take place?</p><div class="opts"><label><input type="radio" name="r6" value="Production"><span>Production</span></label><label><input type="radio" name="r6" value="Staging environment"><span>Staging environment</span></label><label><input type="radio" name="r6" value="Not sure"><span>Not sure</span></label></div></div>
+      <div class="q" data-q="Share original report" data-req><p class="ql">Could you share the original report? <em>Always after signing a confidentiality agreement</em></p><div class="opts"><label><input type="radio" name="r7" value="Yes"><span>Yes</span></label><label><input type="radio" name="r7" value="I'd rather discuss it first"><span>I'd rather discuss it first</span></label></div></div>
+    </fieldset>
+
+    <!-- ===== Contact details ===== -->
+    <fieldset class="fs" id="common" hidden>
+      <p class="st mono"><span>03</span> Your details</p>
+      <div class="two">
+        <div class="q" data-q="Name" data-req><label class="ql" for="c1">Name</label><input id="c1" type="text" autocomplete="name"></div>
+        <div class="q" data-q="Company or project" data-req><label class="ql" for="c2">Company or project</label><input id="c2" type="text" autocomplete="organization"></div>
+      </div>
+      <div class="q" data-q="Email"><label class="ql" for="c3">Email <em>optional</em></label><input id="c3" type="email" autocomplete="email" placeholder="you@company.com"></div>
+      <div class="q" data-q="Timeline" data-req><p class="ql">When do you need it?</p><div class="opts"><label><input type="radio" name="c4" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="c4" value="This month"><span>This month</span></label><label><input type="radio" name="c4" value="No rush"><span>No rush</span></label></div></div>
+
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Don't include passwords, tokens or sensitive data. This site stores nothing: the message is built in your browser and you review it in your email app or WhatsApp before sending.</span></p>
+      <p class="err" id="e-form">Some answers marked in red are missing.</p>
+      <div class="sends"><button class="btn send" type="submit" data-via="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>Send by email</button><button class="btn ghost send wa2" type="submit" data-via="wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.6-4.6a8 8 0 1 1 3 3z"/></svg>Send via WhatsApp</button></div>
+    </fieldset>
+  </form>
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById('qf'),common=document.getElementById('common'),WA={{ site.whatsapp | jsonify }},MAIL={{ site.email | jsonify }};
+  function cur(){var r=f.querySelector('input[name=svc]:checked');return r?f.querySelector('.fs[data-svc="'+r.value+'"]'):null;}
+  function pick(v){
+    f.querySelectorAll('.fs[data-svc]').forEach(function(s){s.hidden=s.dataset.svc!==v;});
+    common.hidden=false;document.getElementById('e-svc').classList.remove('on');
+  }
+  f.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.name==='svc'){pick(t.value);return;}
+    /* "None", "Not sure" or "All of it" clear the other options */
+    if(t.type==='checkbox'&&t.checked){
+      var g=f.querySelectorAll('input[name="'+t.name+'"]');
+      g.forEach(function(o){if(o!==t&&(t.hasAttribute('data-only')||o.hasAttribute('data-only')))o.checked=false;});
+    }
+    /* questions that appear depending on the answer */
+    if(t.type==='radio'){f.querySelectorAll('input[name="'+t.name+'"][data-show]').forEach(function(o){o.dataset.show.split(' ').forEach(function(id){document.getElementById(id).hidden=!o.checked;});});}
+    var q=t.closest('.q');if(q)q.classList.remove('bad');
+  });
+  f.addEventListener('input',function(e){var q=e.target.closest('.q');if(q)q.classList.remove('bad');});
+  function val(q){
+    var c=q.querySelectorAll('input:checked');
+    if(c.length)return Array.prototype.map.call(c,function(i){return i.value;}).join(', ');
+    var i=q.querySelector('input[type=text],input[type=email],textarea');return i?i.value.trim():'';
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var s=cur();if(!s){document.getElementById('e-svc').classList.add('on');return;}
+    var qs=[].slice.call(s.querySelectorAll('.q')).concat([].slice.call(common.querySelectorAll('.q'))),bad=null,out=[],n=0;
+    qs.forEach(function(q){
+      if(q.hidden)return;var v=val(q);
+      if(!v&&q.hasAttribute('data-req')){q.classList.add('bad');bad=bad||q;}
+      if(v){out.push([q.dataset.q,v]);}
+    });
+    document.getElementById('e-form').classList.toggle('on',!!bad);
+    if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    var head=out.filter(function(x){return ['Name','Company or project','Email','Timeline'].indexOf(x[0])>-1;}),
+        body=out.filter(function(x){return head.indexOf(x)<0;}),
+        via=(e.submitter&&e.submitter.dataset.via)||'email',b=via==='wa'?'*':'',
+        msg='Hi Adrián, I\'d like a quote.\n\n'+b+'Service:'+b+' '+s.dataset.name+'\n\n'+
+            head.map(function(x){return b+x[0]+':'+b+' '+x[1];}).join('\n')+'\n\n'+
+            body.map(function(x){return (++n)+'. '+b+x[0]+':'+b+' '+x[1];}).join('\n');
+    if(via==='wa'){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');return;}
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Quote request: '+s.dataset.name)+'&body='+encodeURIComponent(msg);
+  });
+  /* direct link: /en/quote/?s=pentest */
+  var m=location.search.match(/[?&]s=(pentest|exposicion|automatizacion|retest)/);
+  if(m){var r=f.querySelector('input[name=svc][value="'+m[1]+'"]');r.checked=true;pick(m[1]);}
+})();
+</script>

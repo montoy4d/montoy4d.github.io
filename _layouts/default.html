@@ -1,11 +1,14 @@
-<!doctype html>
-<html lang="{{ site.lang }}">
+{% include lang.html %}<!doctype html>
+<html lang="{{ L }}">
 <head>{% include head.html %}</head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 {% include nav.html %}
 <main>{{ content }}</main>
 {% include footer.html %}
+{%- if L == 'es' %}
+<div class="lgt" id="lgt" hidden><span lang="en">This site is also available in English</span><a href="{{ alt | relative_url }}" hreflang="en" lang="en" data-l="en">View in English <b aria-hidden="true">→</b></a><button type="button" aria-label="Close" lang="en">×</button></div>
+{%- endif %}
 <script>
 (function(){
   var els=document.querySelectorAll('.reveal');
@@ -15,6 +18,19 @@
   document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--x',(ev.clientX-r.left)+'px');c.style.setProperty('--y',(ev.clientY-r.top)+'px');});});
   var t=document.querySelector('[data-type]');
   if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var s=t.getAttribute('data-type'),i=0;t.textContent='';(function k(){if(i<=s.length){t.textContent=s.slice(0,i++);setTimeout(k,i<3?380:85);}})();}
+})();
+/* idioma: recuerda la elección; si el navegador está en inglés, sugiere la versión en inglés */
+(function(){
+  var K='m4d-lang',saved=null;try{saved=localStorage.getItem(K);}catch(e){}
+  function save(v){try{localStorage.setItem(K,v);}catch(e){}}
+  document.querySelectorAll('[data-l][href]').forEach(function(a){a.addEventListener('click',function(){save(a.dataset.l);});});
+  var bar=document.getElementById('lgt');if(!bar)return;
+  {%- if alt_real %}
+  if(saved==='en'){location.replace(bar.querySelector('a').href);return;}
+  {%- endif %}
+  var nl=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  if(!saved&&/^en\b/i.test(nl)){bar.hidden=false;requestAnimationFrame(function(){bar.classList.add('in');});
+    bar.querySelector('button').addEventListener('click',function(){save('es');bar.classList.remove('in');setTimeout(function(){bar.hidden=true;},250);});}
 })();
 </script>
 <script data-goatcounter="https://montoy4d.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

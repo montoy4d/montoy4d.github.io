@@ -35,4 +35,13 @@ defaults:
     values: {layout: post, kind: blog}
   - scope: {type: proyectos}
     values: {layout: post, kind: proyectos}
+  # Versión en inglés: los posts traducidos van en _blog/en, _writeups/en o _proyectos/en
+  - scope: {path: "_writeups/en", type: writeups}
+    values: {lang: en, permalink: "/en/writeups/:name/"}
+  - scope: {path: "_blog/en", type: blog}
+    values: {lang: en, permalink: "/en/blog/:name/"}
+  - scope: {path: "_proyectos/en", type: proyectos}
+    values: {lang: en, permalink: "/en/projects/:name/"}
+  - scope: {path: "en"}
+    values: {lang: en}
 exclude: [README.md, Gemfile, Gemfile.lock, _plantillas]

@@ -1,13 +1,17 @@
 <header class="nav">
-  <a class="brand logo" href="{{ '/' | relative_url }}" aria-label="Montoy4d, inicio"><img src="{{ '/assets/img/gorra.png' | relative_url }}" alt="" width="34" height="21"><span>montoy4d</span><i aria-hidden="true"></i></a>
-  <input type="checkbox" id="menu" aria-label="Abrir menú"><label for="menu" class="burger">☰</label>
+  <a class="brand logo" href="{{ T.home | relative_url }}" aria-label="{{ T.brand_aria }}"><img src="{{ '/assets/img/gorra.png' | relative_url }}" alt="" width="34" height="21"><span>montoy4d</span><i aria-hidden="true"></i></a>
+  <input type="checkbox" id="menu" aria-label="{{ T.menu_aria }}"><label for="menu" class="burger">☰</label>
   <nav>
-    <a href="{{ '/#servicios' | relative_url }}">Servicios</a>
-    <a href="{{ '/writeups/' | relative_url }}">Writeups</a>
-    <a href="{{ '/blog/' | relative_url }}">Blog</a>
-    <a href="{{ '/proyectos/' | relative_url }}">Proyectos</a>
-    <a href="{{ '/certificaciones/' | relative_url }}">Certificaciones</a>
-    <a href="{{ '/sobre-mi/' | relative_url }}">Sobre mí</a>
-    <a class="btn sm" href="{{ '/#contacto' | relative_url }}">Contacto</a>
+    {%- for n in T.nav %}
+    <a href="{{ n[1] | relative_url }}">{{ n[0] }}</a>
+    {%- endfor %}
+    <a class="btn sm" href="{{ T.contact_url | relative_url }}">{{ T.contact }}</a>
   </nav>
+  <div class="lng mono" role="group" aria-label="{{ T.lang_aria }}">
+    {%- if L == 'en' %}
+    <a href="{{ alt | relative_url }}" hreflang="es" lang="es" data-l="es">ES</a><a class="on" aria-current="true" data-l="en">EN</a>
+    {%- else %}
+    <a class="on" aria-current="true" data-l="es">ES</a><a href="{{ alt | relative_url }}" hreflang="en" lang="en" data-l="en">EN</a>
+    {%- endif %}
+  </div>
 </header>

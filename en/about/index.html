@@ -1,0 +1,131 @@
+---
+layout: default
+ref: about
+title: "About"
+description: "Who is behind montoy4d."
+---
+<div class="wrap page wide">
+  <p class="mono kicker"><span class="r">$</span> cat ~/.profile</p>
+  <h1 class="reveal">Curiosity with <span class="r glitch" data-text="method">method</span></h1>
+
+  <div class="ab">
+    <aside class="pf reveal">
+      <div class="tbar"><i></i><i></i><i></i><span class="mono">~/.profile</span></div>
+      <dl class="mono">
+        <div><dt>user</dt><dd>montoy4d</dd></div>
+        <div><dt>role</dt><dd>Penetration Tester</dd></div>
+        <div><dt>focus</dt><dd>Web · API · Infra</dd></div>
+        <div><dt>shell</dt><dd>bash · zsh · powershell</dd></div>
+        <div><dt>code</dt><dd>python · bash</dd></div>
+        <div><dt>os</dt><dd>Parrot OS · Kali</dd></div>
+        <div><dt>labs</dt><dd>Hack The Box · TryHackMe</dd></div>
+        <div><dt>uptime</dt><dd>1+ year of practice</dd></div>
+        <div><dt>based</dt><dd>Ecuador · remote</dd></div>
+        <div><dt>langs</dt><dd>es · technical en</dd></div>
+        <div><dt>status</dt><dd class="on"><b></b>available</dd></div>
+      </dl>
+      <div class="tact">
+        <a class="btn" href="{{ '/en/#contact' | relative_url }}">Let's talk</a>
+        <a class="btn ghost" href="{{ '/assets/docs/cv-en.pdf' | relative_url }}" download>Resume</a>
+      </div>
+    </aside>
+    <div class="live reveal">
+      <div class="tbar"><i></i><i></i><i></i><span class="mono">~/session</span><em class="mono"><b>●</b> live</em></div>
+      <div class="lv mono" id="lv" aria-live="polite"></div>
+      <p class="lf mono" id="lf"># click and type <b>help</b></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('lv'),live=box&&box.parentNode,hint=document.getElementById('lf');if(!box)return;
+  var D={
+    mail:{{ site.email | jsonify }},
+    wa:{{ site.whatsapp | jsonify }},
+    cv:{{ '/assets/docs/cv-en.pdf' | relative_url | jsonify }},
+    certs:[{% for x in site.data.certificaciones.profesionales %}{% assign e = x.estado_en | default: x.estado %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endfor %}{% for x in site.data.certificaciones.competencias %}{% assign e = x.fecha_en | default: x.fecha %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endfor %}],
+    url:{writeups:{{ '/en/writeups/' | relative_url | jsonify }},blog:{{ '/en/blog/' | relative_url | jsonify }},contact:{{ '/en/#contact' | relative_url | jsonify }}}
+  };
+  /* demo stories: [command, [outputs]]  ·  classes: o = output, w = finding, ok = success */
+  var S=[
+    [["nmap -sV target.com",[["o","80/tcp   open  http    nginx"],["o","443/tcp  open  https   nginx"]]],
+     ["ffuf -u https://target.com/FUZZ -w wordlist",[["o","api/v1        [200]"],["o","admin         [403]"]]],
+     ["curl -s https://target.com/api/v1/users/1002",[["o","200 OK · another user's data"],["w","[!] IDOR · high severity"]]],
+     ["./report.sh --deliver",[["ok","✓ report.pdf · evidence and how to fix it"]]]],
+    [["subfinder -d target.com | httpx -silent",[["o","https://app.target.com"],["o","https://staging.target.com"]]],
+     ["curl -sI https://staging.target.com/.git/",[["o","HTTP/1.1 200 OK"],["w","[!] exposed .git repository · high severity"]]],
+     ["./report.sh --deliver",[["ok","✓ report.pdf · evidence and how to fix it"]]]],
+    [["nuclei -u https://target.com -severity medium,high",[["o","[medium] missing security headers"]]],
+     ["sqlmap -u \"https://target.com/item?id=7\" --batch",[["o","parameter 'id' is injectable"],["w","[!] SQL injection · critical severity"]]],
+     ["./report.sh --deliver",[["ok","✓ report.pdf · evidence and how to fix it"]]],
+     ["./retest.sh target.com",[["ok","✓ findings fixed · no new gaps"]]]]
+  ];
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mode='demo',timer=null,si=0,inp=null,hist=[],hi=0;
+  function trim(){while(box.children.length>1&&box.scrollHeight>box.clientHeight)box.removeChild(box.firstChild);}
+  function out(cls,html){var p=document.createElement('p');p.className=cls;p.innerHTML=html;box.insertBefore(p,inp?inp.parentNode:null);trim();return p;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
+  function later(fn,ms){timer=setTimeout(fn,reduce?Math.min(ms,600):ms);}
+
+  /* ---------- demo ---------- */
+  function play(steps,k){
+    if(mode!=='demo')return;
+    if(k>=steps.length){later(function(){box.innerHTML='';si++;play(S[si%S.length],0);},3200);return;}
+    var cmd=steps[k][0],outs=steps[k][1],p=out('',"<span class=\"r\">$</span> <span class=\"c\"></span><span class=\"k\"></span>"),c=p.querySelector('.c'),j=0;
+    (function type(){
+      if(mode!=='demo')return;
+      if(reduce||j>cmd.length){c.textContent=cmd;p.querySelector('.k').remove();
+        var n=0;(function pr(){if(mode!=='demo')return;if(n<outs.length){out(outs[n][0],esc(outs[n][1]));n++;later(pr,380);}else later(function(){play(steps,k+1);},1300);})();
+        return;}
+      c.textContent=cmd.slice(0,j++);timer=setTimeout(type,30+Math.random()*35);
+    })();
+  }
+
+  /* ---------- interactive mode ---------- */
+  var C={
+    help:function(){return[["o","whoami     who I am"],["o","services   what I can do for your project"],["o","certs      certifications and competitions"],["o","contact    how to reach me"],["o","cv         download my resume"],["o","writeups   go to my writeups"],["o","blog       go to the blog"],["o","clear      clear the screen"],["o","exit       back to the demo"]];},
+    whoami:function(){return[["o","montoy4d · Penetration Tester"],["o","Offensive security for web applications and APIs."]];},
+    services:function(){return[["o","01  External exposure mapping"],["o","02  Web and API pentest"],["o","03  Fix verification re-test"],["o","04  Automation and data extraction"]];},
+    certs:function(){return D.certs.map(function(x){return["o",x];});},
+    contact:function(){return[["ok",'Email     <a href="mailto:'+D.mail+'">'+D.mail+'</a>'],["ok",'WhatsApp  <a href="https://wa.me/'+D.wa+'">+'+D.wa+'</a>']];},
+    cv:function(){var a=document.createElement('a');a.href=D.cv;a.download='';document.body.appendChild(a);a.click();a.remove();return[["ok","✓ downloading cv-en.pdf"]];},
+    writeups:function(){setTimeout(function(){location.href=D.url.writeups;},600);return[["o","cd ~/writeups …"]];},
+    blog:function(){setTimeout(function(){location.href=D.url.blog;},600);return[["o","cd ~/blog …"]];},
+    ls:function(){return[["o","services  certs  contact  cv  writeups  blog"]];},
+    sudo:function(){return[["w","montoy4d is not in the sudoers file. This incident will be reported."]];},
+    clear:function(){box.innerHTML='';box.appendChild(inp.parentNode);return[];},
+    exit:function(){stop();return null;}
+  };
+  C.service=C.services;C.resume=C.cv;C.certifications=C.certs;
+  var HACK=/^(nmap|ffuf|sqlmap|nuclei|hydra|curl|gobuster|subfinder|nikto|msfconsole)\b/;
+  function run(raw){
+    var v=raw.trim();out('',"<span class=\"r\">$</span> "+esc(raw));
+    if(!v)return;hist.push(v);hi=hist.length;
+    var name=v.split(/\s+/)[0].toLowerCase(),res;
+    if(/^rm\s+-rf/.test(v))res=[["w","Nice try."]];
+    else if(HACK.test(name))res=[["w","Only with written authorization."],["o","Type contact and let's talk."]];
+    else if(C[name])res=C[name]();
+    else res=[["o","zsh: command not found: "+esc(name)],["o","try help"]];
+    if(res)res.forEach(function(r){out(r[0],r[1]);});
+  }
+  function start(){
+    if(mode==='shell'){inp.focus();return;}
+    mode='shell';clearTimeout(timer);box.innerHTML='';
+    var p=document.createElement('p');p.className='in';p.innerHTML='<span class="r">$</span> ';
+    inp=document.createElement('input');inp.type='text';inp.setAttribute('aria-label','Command');inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');
+    p.appendChild(inp);box.appendChild(p);
+    out('ok','Interactive mode · type help to see the commands');
+    hint.innerHTML='# type <b>exit</b> to go back to the demo';live.classList.add('on');
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=inp.value;inp.value='';run(v);}
+      else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];}e.preventDefault();}
+      else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi];}else{hi=hist.length;inp.value='';}e.preventDefault();}
+      else if(e.key==='l'&&e.ctrlKey){C.clear();e.preventDefault();}
+    });
+    inp.focus();
+  }
+  function stop(){mode='demo';inp=null;box.innerHTML='';live.classList.remove('on');hint.innerHTML='# click and type <b>help</b>';later(function(){play(S[si%S.length],0);},500);}
+  live.addEventListener('click',function(e){if(e.target.closest('a'))return;start();});
+  play(S[0],0);
+})();
+</script>

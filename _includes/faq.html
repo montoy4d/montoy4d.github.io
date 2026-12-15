@@ -1,0 +1,21 @@
+{%- comment -%}
+  Preguntas frecuentes: píldoras + terminal.
+  Parámetros: data (lista con q, s, a), file (prefijo del archivo), label (nombre accesible), sh (título de la terminal).
+{%- endcomment -%}
+{%- assign FD = include.data -%}{%- assign FL = include.file | default: "respuesta" -%}{%- assign FA = include.label | default: "Preguntas frecuentes" -%}{%- assign FS = include.sh | default: "preguntas.sh" -%}
+<div class="faq reveal">
+      <div class="fpills" role="tablist" aria-label="{{ FA }}">{% for f in FD %}<button type="button" role="tab" id="fp{{ forloop.index }}" aria-controls="fterm" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if forloop.first %} class="on"{% endif %}>{{ f.s }}</button>{% endfor %}</div>
+      <div class="term fterm" id="fterm" role="tabpanel" aria-live="polite">
+        <div class="tbar"><i></i><i></i><i></i><span class="mono">{{ FS }}</span></div>
+        <div class="tbody mono">
+          <p><span class="r">$</span> cat <span class="ffile">{{ FL }}-01.txt</span></p>
+          <p class="cm fq"># {{ FD[0].q }}</p>
+          <p class="fans">{{ FD[0].a }}</p>
+          <p><span class="r">$</span> <span class="cur2"></span></p>
+        </div>
+      </div>
+      <div class="fsrc" hidden>{% for f in FD %}<div data-q="{{ f.q | escape }}">{{ f.a }}</div>{% endfor %}</div>
+    </div>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in FD %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | strip_html | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
+  <script>(function(){var b=document.querySelectorAll('.fpills button'),src=document.querySelectorAll('.fsrc>div'),t=document.getElementById('fterm');if(!b.length||!t)return;var fa=t.querySelector('.fans'),fq=t.querySelector('.fq'),ff=t.querySelector('.ffile'),tm,rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.forEach(function(x,i){x.addEventListener('click',function(){clearTimeout(tm);b.forEach(function(y){var on=y===x;y.classList.toggle('on',on);y.setAttribute('aria-selected',on)});x.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});ff.textContent='{{ FL }}-'+('0'+(i+1)).slice(-2)+'.txt';fq.textContent='# '+src[i].dataset.q;var h=src[i].innerHTML,txt=src[i].textContent,n=0;if(rm){fa.innerHTML=h;return}(function w(){n+=3;if(n>=txt.length){fa.innerHTML=h;return}fa.textContent=txt.slice(0,n);tm=setTimeout(w,8)})()})});})();</script>

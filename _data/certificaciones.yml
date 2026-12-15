@@ -1,51 +1,67 @@
 # color: tono de la tarjeta al pasar el mouse (halo, borde y "Ver credencial").
+# Los campos *_en se usan en la versión en inglés; si faltan, se muestra el texto en español.
 profesionales:
   - nombre: eJPT · Junior Penetration Tester
     emisor: INE Security
     color: "#4f8bff"
     estado: En preparación
+    estado_en: In preparation
   - nombre: CWES · Certified Web Exploitation Specialist
     emisor: Hack The Box
     color: "#9fef00"
     estado: En preparación
+    estado_en: In preparation
   - nombre: CJCA · Certified Junior Cybersecurity Associate
     emisor: Hack The Box
     color: "#9fef00"
     estado: En preparación
+    estado_en: In preparation
 
 competencias:
   - nombre: Holmes CTF 2026 · The Reichenbach Directive
     emisor: Hack The Box
     color: "#9fef00"
     fecha: sept. 2026
+    fecha_en: Sep 2026
     detalle: Puesto 125 de 5.637 equipos · 111/111 flags
+    detalle_en: Ranked 125 of 5,637 teams · 111/111 flags
     url: /assets/docs/certificados/holmes-ctf-2026.pdf
   - nombre: DEADFACE CTF 2026
     emisor: Cyber Hacktics
     color: "#b388ff"
     fecha: oct. 2026
+    fecha_en: Oct 2026
     detalle: 10.417 puntos en equipo
+    detalle_en: 10,417 team points
     url: https://credforge.app/credentials/f3cc4571-30f4-4920-9d23-4d902f7fe9e4/certificate
   - nombre: IBM Bob 2.0 Hackathon
     emisor: lablab.ai
     color: "#78a9ff"
     fecha: sept. 2026
+    fecha_en: Sep 2026
     detalle: Hackathon de inteligencia artificial
+    detalle_en: Artificial intelligence hackathon
     url: https://starfieldlabs.ai/certificates/SL-M940-BXKA-6J5A
 
 cursos:
   - nombre: Introducción a Linux
+    nombre_en: Introduction to Linux
     emisor: Hack4u
     color: "#2ee6c5"
     fecha: feb. 2026
+    fecha_en: Feb 2026
     url: https://hack4u.io/certificate/5078-0815-6812-4203
   - nombre: Personalización de Linux
+    nombre_en: Linux Customization
     emisor: Hack4u
     color: "#2ee6c5"
     fecha: dic. 2025
+    fecha_en: Dec 2025
     url: https://hack4u.io/certificate/4829-1466-1337-2492
   - nombre: Curso de Ciberseguridad
+    nombre_en: Cybersecurity Course
     emisor: Universidad Estatal Península de Santa Elena
     color: "#f2c14e"
     fecha: oct. 2025
+    fecha_en: Oct 2025
     url: /assets/docs/certificados/cybersecurity-certificate.jpg

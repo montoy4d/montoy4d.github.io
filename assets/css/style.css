@@ -389,3 +389,12 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 @keyframes qshine{0%,70%{left:-60%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.qbtn:after{animation:none;display:none}}
 .contact .term{display:flex;flex-direction:column}.contact .term .tbody{flex:1}
+/* certificaciones: enlace fijo abajo + halo que sigue al cursor */
+.cert{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.cert>*{position:relative;z-index:1}
+.cert .more{margin-top:auto;padding-top:14px;align-self:flex-start}
+.cert:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--c,#e0343f) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.cert:hover:before{opacity:1}
+.cert:hover{border-color:color-mix(in srgb,var(--c,#e0343f) 45%,transparent)}
+.cert .more{transition:color .35s}
+.cert:hover .more{color:var(--c,#e0343f)}

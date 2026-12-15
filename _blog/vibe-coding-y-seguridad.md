@@ -45,6 +45,6 @@ Quizá la pregunta no sea cuánto podemos automatizar, sino cuánto criterio est
 
 ---
 
-![Tuit de Sam Altman anunciando el lanzamiento de ChatGPT el 30 de noviembre de 2022](/assets/img/blog/vibe-coding-y-seguridad/lanzamiento-chatgpt.png)
+![Tuit de Sam Altman anunciando el lanzamiento de ChatGPT el 30 de noviembre de 2022](/assets/img/blog/vibe-coding-y-seguridad/lanzamiento-chatgpt.webp)
 
 *30 de noviembre de 2022. El día en que empezó todo.*

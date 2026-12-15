@@ -376,3 +376,7 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 .send{display:inline-flex;align-items:center;gap:10px;font:600 16px var(--sans);cursor:pointer}
 .send svg{width:18px;height:18px}
 @media (max-width:820px){.svc{grid-template-columns:1fr}.svc span{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;padding:16px}.svc svg{margin:0}.svc small{flex-basis:100%;padding-left:38px}.two{grid-template-columns:1fr}.send{width:100%;justify-content:center}}
+/* servicios: enlace a cotizar alineado abajo */
+.grid.g2 .card{display:flex;flex-direction:column}
+.grid.g2 .card a.more{margin-top:auto;padding-top:18px;align-self:flex-start}
+.grid.g2 .card a.more:hover{color:var(--tx)}

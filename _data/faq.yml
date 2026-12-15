@@ -1,0 +1,24 @@
+# Preguntas frecuentes del inicio. La respuesta admite HTML simple (enlaces y negritas).
+- q: ¿Mi negocio o proyecto es muy pequeño para esto?
+  a: No. Los ataques automatizados no eligen por tamaño, buscan cualquier aplicación con fallas. Trabajo con negocios pequeños, startups y proyectos personales, y ajusto el alcance a lo que realmente necesitas.
+
+- q: ¿No basta con un escaneo automático?
+  a: Un escáner encuentra fallas conocidas, pero no entiende cómo funciona tu aplicación. No detecta, por ejemplo, que cambiando un número en la dirección se pueden ver los datos de otro cliente. En un pentest combino herramientas con el análisis de la lógica de tu aplicación, confirmo cada hallazgo y descarto los falsos positivos.
+
+- q: ¿Las pruebas pueden afectar mi aplicación?
+  a: Las pruebas son controladas. No borro datos, no hago ataques de denegación de servicio y cada prueba se limita a demostrar el riesgo. Si lo prefieres, trabajo sobre un entorno de pruebas, y siempre acordamos un contacto para avisarte de inmediato ante cualquier imprevisto.
+
+- q: ¿Qué es caja negra y caja gris?
+  a: En caja negra pruebo tu aplicación sin cuentas, como lo haría un atacante externo. En caja gris me das cuentas de prueba y reviso también lo que podría hacer un usuario registrado, por ejemplo ver datos de otros usuarios. Si no sabes cuál elegir, te recomiendo la mejor opción para tu caso.
+
+- q: ¿Qué necesitas para empezar?
+  a: Llenar el <a href="/cotizar/">formulario de cotización</a> o escribirme. Con eso definimos juntos el alcance y firmamos un acuerdo de confidencialidad y una autorización de pruebas. Sin autorización firmada no realizo ninguna prueba.
+
+- q: ¿Cuánto cuesta?
+  a: Depende del tamaño de tu aplicación y del alcance. Para darte un precio justo necesito conocer tu proyecto, por eso la <a href="/cotizar/">cotización</a> es gratis y sin compromiso.
+
+- q: ¿Qué recibo al final?
+  a: Un informe con un resumen claro para quien toma las decisiones y el detalle técnico de cada hallazgo, con evidencias, nivel de riesgo y cómo corregirlo. Si lo necesitas, te lo explico en una reunión. El pentest incluye además un re-test sin costo dentro de los 30 días siguientes para verificar las correcciones.
+
+- q: ¿Trabajas con clientes fuera de Ecuador?
+  a: Sí. Todo el trabajo se hace de forma remota y el informe se entrega en español. Puedes pagar por transferencia o PayPal.

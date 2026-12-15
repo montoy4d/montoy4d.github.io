@@ -254,7 +254,7 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 .d1 dl div{display:flex;gap:8px;padding:3px 0}
 .d1 dt{font-weight:700;color:#d8d8dc;min-width:56px}
 .d1 dd{margin:0;color:#9a9aa3;flex:1;display:flex;align-items:center}
-.d1 s{display:block;height:8px;width:70%;background:#2c2c32;border-radius:2px}.d1 s.s2{width:55%}
+.d1 s{display:block;height:8px;width:70%;background:#2c2c32;border-radius:2px}.d1 s.s2{width:55%}.d1 s.s3{width:42%}.d1 s.s4{width:48%}.d1 h4 s.w{display:inline-block;vertical-align:middle;width:30px;height:9px;margin:-2px 0 0 2px}
 .conf{margin-top:auto;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700}
 .d2 .dh,.d3 .dh{padding-right:0}.dh{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--mut);margin-bottom:10px;font-family:var(--mono)}
 .sev{font-style:normal;font-size:9px;color:#fff;background:var(--red);border-radius:3px;padding:2px 6px;font-family:var(--sans);font-weight:700}

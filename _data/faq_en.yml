@@ -1,8 +1,8 @@
 # FAQ in English (same order as faq.yml).
 # q: full question · s: short pill text · a: answer (links allowed)
-- q: Is my business or project too small for this?
-  s: Is my project too small?
-  a: No. Automated attacks don't pick targets by size, they look for any system with weaknesses. I work with small businesses, startups and personal projects, and I tailor the scope to what you actually need.
+- q: Do you work with small businesses?
+  s: Do you work with small businesses?
+  a: Yes. I work with small businesses, startups and personal projects, and I tailor the scope to what you actually need. Small projects are often less protected, which is why they are targets too.
 
 - q: Isn't an automated scan enough?
   s: Isn't a scan enough?

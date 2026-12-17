@@ -26,7 +26,6 @@ description: "Who is behind montoy4d."
       </dl>
       <div class="tact">
         <a class="btn" href="{{ '/en/#contact' | relative_url }}">Let's talk</a>
-        <a class="btn ghost" href="{{ '/assets/docs/cv-en.pdf' | relative_url }}" download>Resume</a>
       </div>
     </aside>
     <div class="live reveal">
@@ -37,13 +36,44 @@ description: "Who is behind montoy4d."
   </div>
 </div>
 
+{% assign c = site.data.certificaciones %}
+<div class="wrap page wide certsec" id="certificaciones">
+  <p class="mono kicker"><span class="r">$</span> ls ~/certifications</p>
+  <h2 class="cs-h reveal">Certifications</h2>
+
+  <h2 class="ch reveal">Professional</h2>
+  <div class="certs n{{ c.profesionales | size }}">
+  {% for x in c.profesionales %}
+    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st prog">{{ x.estado_en | default: x.estado }}</span><h3>{{ x.nombre_en | default: x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">View credential →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+
+  <h2 class="ch reveal">CTF competitions and hackathons</h2>
+  <div class="certs n{{ c.competencias | size }}">
+  {% for x in c.competencias %}
+    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha_en | default: x.fecha }}</span><h3>{{ x.nombre_en | default: x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.detalle %}<p class="det">{{ x.detalle_en | default: x.detalle }}</p>{% endif %}{% if x.url %}<a class="more" href="{{ x.url }}">View credential →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+
+  <h2 class="ch reveal">Completed courses</h2>
+  <div class="certs n{{ c.cursos | size }}">
+  {% for x in c.cursos %}
+    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha_en | default: x.fecha }}</span><h3>{{ x.nombre_en | default: x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">View credential →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+</div>
+<script>
+document.querySelectorAll('.cert').forEach(function(c){
+  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');});
+});
+</script>
+
 <script>
 (function(){
   var box=document.getElementById('lv'),live=box&&box.parentNode,hint=document.getElementById('lf');if(!box)return;
   var D={
     mail:{{ site.email | jsonify }},
     wa:{{ site.whatsapp | jsonify }},
-    cv:{{ '/assets/docs/cv-en.pdf' | relative_url | jsonify }},
     certs:[{% for x in site.data.certificaciones.profesionales %}{% assign e = x.estado_en | default: x.estado %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endfor %}{% for x in site.data.certificaciones.competencias %}{% assign e = x.fecha_en | default: x.fecha %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endfor %}],
     url:{writeups:{{ '/en/writeups/' | relative_url | jsonify }},blog:{{ '/en/blog/' | relative_url | jsonify }},contact:{{ '/en/#contact' | relative_url | jsonify }}}
   };
@@ -83,20 +113,19 @@ description: "Who is behind montoy4d."
 
   /* ---------- interactive mode ---------- */
   var C={
-    help:function(){return[["o","whoami     who I am"],["o","services   what I can do for your project"],["o","certs      certifications and competitions"],["o","contact    how to reach me"],["o","cv         download my resume"],["o","writeups   go to my writeups"],["o","blog       go to the blog"],["o","clear      clear the screen"],["o","exit       back to the demo"]];},
-    whoami:function(){return[["o","montoy4d · Penetration Tester"],["o","Offensive security for web applications and APIs."]];},
-    services:function(){return[["o","01  External exposure mapping"],["o","02  Web and API pentest"],["o","03  Fix verification re-test"],["o","04  Automation and data extraction"]];},
+    help:function(){return[["o","whoami     who I am"],["o","services   what I can do for your project"],["o","certs      certifications and competitions"],["o","contact    how to reach me"],["o","writeups   go to my writeups"],["o","blog       go to the blog"],["o","clear      clear the screen"],["o","exit       back to the demo"]];},
+    whoami:function(){return[["o","montoy4d · Penetration Tester"],["o","Offensive security for applications, APIs and infrastructure."]];},
+    services:function(){return[["o","01  Pentesting (web, API and infrastructure)"],["o","02  External exposure mapping"],["o","03  Fix verification re-test"],["o","04  Offensive automation"]];},
     certs:function(){return D.certs.map(function(x){return["o",x];});},
     contact:function(){return[["ok",'Email     <a href="mailto:'+D.mail+'">'+D.mail+'</a>'],["ok",'WhatsApp  <a href="https://wa.me/'+D.wa+'">+'+D.wa+'</a>']];},
-    cv:function(){var a=document.createElement('a');a.href=D.cv;a.download='';document.body.appendChild(a);a.click();a.remove();return[["ok","✓ downloading cv-en.pdf"]];},
     writeups:function(){setTimeout(function(){location.href=D.url.writeups;},600);return[["o","cd ~/writeups …"]];},
     blog:function(){setTimeout(function(){location.href=D.url.blog;},600);return[["o","cd ~/blog …"]];},
-    ls:function(){return[["o","services  certs  contact  cv  writeups  blog"]];},
+    ls:function(){return[["o","services  certs  contact  writeups  blog"]];},
     sudo:function(){return[["w","montoy4d is not in the sudoers file. This incident will be reported."]];},
     clear:function(){box.innerHTML='';box.appendChild(inp.parentNode);return[];},
     exit:function(){stop();return null;}
   };
-  C.service=C.services;C.resume=C.cv;C.certifications=C.certs;
+  C.service=C.services;C.certifications=C.certs;
   var HACK=/^(nmap|ffuf|sqlmap|nuclei|hydra|curl|gobuster|subfinder|nikto|msfconsole)\b/;
   function run(raw){
     var v=raw.trim();out('',"<span class=\"r\">$</span> "+esc(raw));

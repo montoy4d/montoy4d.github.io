@@ -1,40 +1,7 @@
 ---
-layout: default
+layout: null
 ref: certs
 title: "Certifications"
-description: "Professional certifications, CTF competitions and completed courses."
+redirect_to: /en/about/#certificaciones
 ---
-{% assign c = site.data.certificaciones %}
-<div class="wrap page wide">
-  <p class="mono kicker"><span class="r">$</span> ls ~/certifications</p>
-  <h1>Certifications</h1>
-  <p class="lead">What I have validated, what I am preparing for and where I have competed.</p>
-
-  <h2 class="ch reveal">Professional</h2>
-  <div class="certs n{{ c.profesionales | size }}">
-  {% for x in c.profesionales %}
-    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st prog">{{ x.estado_en | default: x.estado }}</span><h3>{{ x.nombre_en | default: x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">View credential →</a>{% endif %}</div>
-  {% endfor %}
-  </div>
-
-  <h2 class="ch reveal">CTF competitions and hackathons</h2>
-  <div class="certs n{{ c.competencias | size }}">
-  {% for x in c.competencias %}
-    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha_en | default: x.fecha }}</span><h3>{{ x.nombre_en | default: x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.detalle %}<p class="det">{{ x.detalle_en | default: x.detalle }}</p>{% endif %}{% if x.url %}<a class="more" href="{{ x.url }}">View credential →</a>{% endif %}</div>
-  {% endfor %}
-  </div>
-
-  <h2 class="ch reveal">Completed courses</h2>
-  <div class="certs n{{ c.cursos | size }}">
-  {% for x in c.cursos %}
-    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha_en | default: x.fecha }}</span><h3>{{ x.nombre_en | default: x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">View credential →</a>{% endif %}</div>
-  {% endfor %}
-  </div>
-</div>
-
-<script>
-/* issuer-colored glow that follows the cursor */
-document.querySelectorAll('.cert').forEach(function(c){
-  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');});
-});
-</script>
+<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={{ '/en/about/' | relative_url }}#certificaciones"><link rel="canonical" href="{{ '/en/about/' | absolute_url }}"><script>location.replace("{{ '/en/about/' | relative_url }}#certificaciones")</script>

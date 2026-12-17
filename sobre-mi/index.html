@@ -26,7 +26,6 @@ description: "Quién está detrás de montoy4d."
       </dl>
       <div class="tact">
         <a class="btn" href="{{ '/#contacto' | relative_url }}">Hablemos</a>
-        <a class="btn ghost" href="{{ '/assets/docs/cv.pdf' | relative_url }}" download>CV</a>
       </div>
     </aside>
     <div class="live reveal">
@@ -37,13 +36,44 @@ description: "Quién está detrás de montoy4d."
   </div>
 </div>
 
+{% assign c = site.data.certificaciones %}
+<div class="wrap page wide certsec" id="certificaciones">
+  <p class="mono kicker"><span class="r">$</span> ls ~/certificaciones</p>
+  <h2 class="cs-h reveal">Certificaciones</h2>
+
+  <h2 class="ch reveal">Profesionales</h2>
+  <div class="certs n{{ c.profesionales | size }}">
+  {% for x in c.profesionales %}
+    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st prog">{{ x.estado }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+
+  <h2 class="ch reveal">Competencias CTF y hackathons</h2>
+  <div class="certs n{{ c.competencias | size }}">
+  {% for x in c.competencias %}
+    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.detalle %}<p class="det">{{ x.detalle }}</p>{% endif %}{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+
+  <h2 class="ch reveal">Cursos completados</h2>
+  <div class="certs n{{ c.cursos | size }}">
+  {% for x in c.cursos %}
+    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
+  {% endfor %}
+  </div>
+</div>
+<script>
+document.querySelectorAll('.cert').forEach(function(c){
+  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');});
+});
+</script>
+
 <script>
 (function(){
   var box=document.getElementById('lv'),live=box&&box.parentNode,hint=document.getElementById('lf');if(!box)return;
   var D={
     mail:{{ site.email | jsonify }},
     wa:{{ site.whatsapp | jsonify }},
-    cv:{{ '/assets/docs/cv.pdf' | relative_url | jsonify }},
     certs:[{% for x in site.data.certificaciones.profesionales %}{{ x.nombre | append: ' · ' | append: x.estado | jsonify }},{% endfor %}{% for x in site.data.certificaciones.competencias %}{{ x.nombre | append: ' · ' | append: x.fecha | jsonify }},{% endfor %}],
     url:{writeups:{{ '/writeups/' | relative_url | jsonify }},blog:{{ '/blog/' | relative_url | jsonify }},contacto:{{ '/#contacto' | relative_url | jsonify }}}
   };
@@ -83,15 +113,14 @@ description: "Quién está detrás de montoy4d."
 
   /* ---------- modo interactivo ---------- */
   var C={
-    help:function(){return[["o","whoami     quién soy"],["o","servicios  qué puedo hacer por tu proyecto"],["o","certs      certificaciones y competencias"],["o","contacto   cómo escribirme"],["o","cv         descargar mi hoja de vida"],["o","writeups   ir a mis writeups"],["o","blog       ir al blog"],["o","clear      limpiar la pantalla"],["o","exit       volver a la demo"]];},
-    whoami:function(){return[["o","montoy4d · Penetration Tester"],["o","Seguridad ofensiva en aplicaciones web y API."]];},
-    servicios:function(){return[["o","01  Mapeo de exposición externa"],["o","02  Pentest web y API"],["o","03  Re-test de correcciones"],["o","04  Automatización y extracción de datos"]];},
+    help:function(){return[["o","whoami     quién soy"],["o","servicios  qué puedo hacer por tu proyecto"],["o","certs      certificaciones y competencias"],["o","contacto   cómo escribirme"],["o","writeups   ir a mis writeups"],["o","blog       ir al blog"],["o","clear      limpiar la pantalla"],["o","exit       volver a la demo"]];},
+    whoami:function(){return[["o","montoy4d · Penetration Tester"],["o","Seguridad ofensiva en aplicaciones, APIs e infraestructura."]];},
+    servicios:function(){return[["o","01  Pentesting (web, API e infraestructura)"],["o","02  Mapeo de exposición externa"],["o","03  Re-test de correcciones"],["o","04  Automatización ofensiva"]];},
     certs:function(){return D.certs.map(function(x){return["o",x];});},
     contacto:function(){return[["ok",'WhatsApp  <a href="https://wa.me/'+D.wa+'">+'+D.wa+'</a>'],["ok",'Correo    <a href="mailto:'+D.mail+'">'+D.mail+'</a>']];},
-    cv:function(){var a=document.createElement('a');a.href=D.cv;a.download='';document.body.appendChild(a);a.click();a.remove();return[["ok","✓ descargando cv.pdf"]];},
     writeups:function(){setTimeout(function(){location.href=D.url.writeups;},600);return[["o","cd ~/writeups …"]];},
     blog:function(){setTimeout(function(){location.href=D.url.blog;},600);return[["o","cd ~/blog …"]];},
-    ls:function(){return[["o","servicios  certs  contacto  cv  writeups  blog"]];},
+    ls:function(){return[["o","servicios  certs  contacto  writeups  blog"]];},
     sudo:function(){return[["w","montoy4d no está en el archivo sudoers. Este incidente será reportado."]];},
     clear:function(){box.innerHTML='';box.appendChild(inp.parentNode);return[];},
     exit:function(){stop();return null;}

@@ -1,40 +1,7 @@
 ---
-layout: default
+layout: null
 ref: certs
 title: "Certificaciones"
-description: "Certificaciones profesionales, competencias CTF y cursos completados."
+redirect_to: /sobre-mi/#certificaciones
 ---
-{% assign c = site.data.certificaciones %}
-<div class="wrap page wide">
-  <p class="mono kicker"><span class="r">$</span> ls ~/certificaciones</p>
-  <h1>Certificaciones</h1>
-  <p class="lead">Lo que he validado, lo que estoy preparando y dónde he competido.</p>
-
-  <h2 class="ch reveal">Profesionales</h2>
-  <div class="certs n{{ c.profesionales | size }}">
-  {% for x in c.profesionales %}
-    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st prog">{{ x.estado }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
-  {% endfor %}
-  </div>
-
-  <h2 class="ch reveal">Competencias CTF y hackathons</h2>
-  <div class="certs n{{ c.competencias | size }}">
-  {% for x in c.competencias %}
-    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.detalle %}<p class="det">{{ x.detalle }}</p>{% endif %}{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
-  {% endfor %}
-  </div>
-
-  <h2 class="ch reveal">Cursos completados</h2>
-  <div class="certs n{{ c.cursos | size }}">
-  {% for x in c.cursos %}
-    <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
-  {% endfor %}
-  </div>
-</div>
-
-<script>
-/* halo del color de cada emisor que sigue al cursor */
-document.querySelectorAll('.cert').forEach(function(c){
-  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');});
-});
-</script>
+<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={{ '/sobre-mi/' | relative_url }}#certificaciones"><link rel="canonical" href="{{ '/sobre-mi/' | absolute_url }}"><script>location.replace("{{ '/sobre-mi/' | relative_url }}#certificaciones")</script>

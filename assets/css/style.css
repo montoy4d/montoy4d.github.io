@@ -769,3 +769,48 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 @media (max-width:420px){.opts:not(.kind),.opts:not(.kind):has(>label:nth-child(n+2)){grid-template-columns:1fr}}
 .opts:not(.kind)>label:nth-child(7):last-child{grid-column:span 2}
 @media (max-width:820px){.opts:not(.kind)>label:nth-child(7):last-child{grid-column:auto}}
+
+/* ===== Ronda 3 ===== */
+/* hero: el párrafo no se acerca a las hojas */
+.hero .lead{max-width:520px}
+/* automatización ofensiva: hover igual que las demás, solo el distintivo cambia */
+.card.feat2:hover{background:rgba(21,21,24,.8);box-shadow:none;border-color:rgba(224,52,63,.45)}
+/* re-test: borde superior en rojo normal en todos los estados */
+.st3 .card:nth-child(1):after,.st3 .card:nth-child(2):after{background:linear-gradient(90deg,var(--red),transparent)}
+/* Qué recibes: línea solo entre el primer y el último icono */
+.deliv{clip-path:none}
+.deliv:before{left:12.5%;right:12.5%;-webkit-mask-image:none;mask-image:none}
+.deliv:after{left:12.5%;width:12%;animation:dA 4.5s linear infinite}
+@keyframes dA{from{left:12.5%;opacity:0}6%{opacity:1}90%{opacity:1}to{left:75.5%;opacity:0}}
+.dv:nth-child(1) .di{animation-delay:0s}.dv:nth-child(2) .di{animation-delay:.93s}.dv:nth-child(3) .di{animation-delay:2.71s}.dv:nth-child(4) .di{animation-delay:4.35s}
+/* radar v3: limpio, puntos grises y rojos */
+.radar .cone{position:absolute;left:3.33%;top:3.33%;width:93.33%;height:93.33%;border-radius:50%;background:conic-gradient(from 0deg,rgba(224,52,63,0) 0 255deg,rgba(224,52,63,.22) 360deg);animation:radar 5s linear infinite}
+.radar svg{position:relative}
+.radar .rings circle{stroke:#232328}.radar .rings circle.o{stroke:#2c2c32}.radar .rings circle:first-child{stroke:#232328}
+.radar .cross line{stroke:#1b1b20}
+.radar .sweep{animation-duration:5s}
+.radar .lead{stroke-width:1.4}
+.radar .blip{opacity:0;animation:blip3 5s linear infinite}
+@keyframes blip3{0%{opacity:0}2%{opacity:1}60%{opacity:.25}95%,100%{opacity:0}}
+.radar .dot{fill:#6b6b74}.radar .x .dot{fill:var(--red)}
+.radar .ring{stroke:var(--red);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:ping3 5s ease-out infinite;animation-delay:inherit;opacity:0}
+@keyframes ping3{0%{transform:scale(1);opacity:.8}22%{transform:scale(3.4);opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.radar .cone{animation:none}.radar .blip{opacity:1;animation:none}.radar .ring{animation:none}}
+/* panel de abuso: 4 escenarios */
+.abuse .ab-b{transition:opacity .35s ease}.abuse .ab-b.out{opacity:0}
+.abuse .ab-h .t b{color:#cfcfd6;font-weight:400}
+.abuse .bdg{transition:background .3s}
+.abuse .ab-rows{display:grid;gap:8px}
+.abuse .ab-r{display:flex;align-items:center;gap:10px;font-size:14px;color:#cfcfd6;opacity:0;transform:translateY(5px);transition:opacity .35s,transform .35s}
+.abuse .ab-r.on{opacity:1;transform:none}
+.abuse .ab-r i{flex:1;border-bottom:1px dotted #2c2c33;margin:0 2px;transform:translateY(-3px)}
+.abuse .ab-r em{font:600 11px/1 var(--mono);font-style:normal;padding:4px 7px;border-radius:4px;white-space:nowrap}
+.abuse .ab-r em.f{color:#ff6b74;background:rgba(224,52,63,.12)}
+.abuse .ab-r em.ok{color:#7ad58a;background:rgba(122,213,138,.1)}
+.abuse .lab b{color:#cfcfd6;font-weight:400;font-variant-numeric:tabular-nums}
+.abuse .bar i{animation:none;width:0;background:#7ad58a}
+.abuse .bar:after{display:none}
+.abuse .bar .lim{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.5)}
+.abuse .ab-dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.abuse .ab-dots s{width:6px;height:6px;border-radius:50%;background:#2a2a30;transition:background .3s,width .3s}
+.abuse .ab-dots s.on{background:var(--red);width:16px;border-radius:3px}

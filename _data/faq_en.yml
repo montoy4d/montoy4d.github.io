@@ -2,19 +2,19 @@
 # q: full question · s: short pill text · a: answer (links allowed)
 - q: Is my business or project too small for this?
   s: Is my project too small?
-  a: No. Automated attacks don't pick targets by size, they look for any application with weaknesses. I work with small businesses, startups and personal projects, and I tailor the scope to what you actually need.
+  a: No. Automated attacks don't pick targets by size, they look for any system with weaknesses. I work with small businesses, startups and personal projects, and I tailor the scope to what you actually need.
 
 - q: Isn't an automated scan enough?
   s: Isn't a scan enough?
   a: A scanner finds known issues, but it doesn't understand how your application works. It won't notice, for example, that changing a number in the URL shows another customer's data. In a pentest I combine tools with an analysis of your application's logic, confirm every finding and rule out false positives.
 
-- q: Can the testing affect my application?
-  s: Can it affect my app?
+- q: Can the testing affect my systems?
+  s: Can it affect my systems?
   a: Testing is controlled. I don't delete data, I don't run denial of service attacks and every test is limited to demonstrating the risk. If you prefer, I work on a staging environment, and we always agree on a contact so I can warn you right away if anything unexpected happens.
 
 - q: What are black box and gray box testing?
   s: Black box or gray box?
-  a: In black box testing I test your application without accounts, the way an external attacker would. In gray box testing you give me test accounts and I also check what a registered user could do, such as viewing other users' data. If you're not sure which to choose, I'll recommend the best option for your case.
+  a: In black box testing I test your application without accounts, the way an external attacker would. In gray box testing you give me test accounts and I also check what a registered user could do, such as viewing other users' data. For infrastructure, testing can be done only from the internet, like an external attacker, or also from inside with access you give me. If you're not sure which to choose, I'll recommend the best option for your case.
 
 - q: What do you need from me to get started?
   s: How do we get started?
@@ -22,11 +22,19 @@
 
 - q: How much does it cost?
   s: How much does it cost?
-  a: It depends on the size of your application and the scope. To give you a fair price I need to understand your project, so the <a href="/en/quote/">quote</a> is free and with no commitment.
+  a: It depends on the size of your systems and the scope. To give you a fair price I need to understand your project, so the <a href="/en/quote/">quote</a> is free and with no commitment.
+
+- q: Do you attack other people's sites?
+  s: Do you attack third-party sites?
+  a: No. I only work on the client's own systems and with signed authorization.
+
+- q: What happens if you find something serious during testing?
+  s: What if you find something serious?
+  a: I let you know right away, without waiting for the report, so you can act as soon as possible.
 
 - q: What do I get at the end?
   s: What do I get at the end?
-  a: A report with a clear summary for decision makers and the technical details of every finding, with evidence, risk level and how to fix it. If you need it, I'll walk you through it in a meeting. A pentest also includes a free re-test within the following 30 days to verify the fixes.
+  a: A report with a clear summary for decision makers and the technical details of every finding, with evidence, risk level and how to fix it. If you need it, I'll walk you through it in a meeting. Pentesting, External exposure mapping and Offensive automation also include a free re-test within the following 30 days to verify the fixes.
 
 - q: Do you work with clients outside Ecuador?
   s: Do you work outside Ecuador?

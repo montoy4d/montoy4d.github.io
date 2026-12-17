@@ -13,12 +13,14 @@ description: "Custom automated attacks against your site to check whether your b
       <p class="lead">I study how your site works and build custom automated attacks to check whether your captcha, your rate limits and your signup controls hold against a real attacker.</p>
       <ul class="sd-chips mono"><li>Tailor-made</li><li>Re-test included</li><li>OWASP API6:2023</li></ul>
     </div>
-    <div class="abuse" aria-hidden="true">
-      <div class="ab-h"><span class="mono t">flow · signup</span><span class="bdg">HIGH</span></div>
-      <div class="ab-big"><b class="count">0</b><span>accounts in 60&nbsp;s</span></div>
-      <div class="ab-row r1"><span class="ck">✓</span> captcha bypassed automatically</div>
-      <div class="ab-row r2"><span class="ck">✓</span> no limit per user</div>
-      <div class="ab-meter"><div class="lab mono"><span>requests / s</span><span>limit 100</span></div><div class="bar"><i></i></div></div>
+    <div class="abuse" aria-hidden="true" data-loc="en-US" data-lim="limit" data-sc='[{"f": "signup", "sv": "HIGH", "c": "#f07a3e", "n": 512, "u": "accounts in 60 s", "rows": [["captcha", "bypassed", "f"], ["per-user limit", "missing", "f"], ["email verification", "held", "ok"]], "rq": 184, "lim": 100}, {"f": "login", "sv": "CRITICAL", "c": "#e0343f", "n": 3200, "u": "attempts in 60 s", "rows": [["IP blocking", "bypassed", "f"], ["account lockout", "missing", "f"], ["user alert", "not sent", "f"]], "rq": 240, "lim": 60}, {"f": "coupons", "sv": "MEDIUM", "c": "#d9a441", "n": 87, "u": "coupons redeemed", "rows": [["single-use code", "reusable", "f"], ["per-account limit", "held", "ok"], ["captcha", "held", "ok"]], "rq": 42, "lim": 50}, {"f": "API · catalog", "sv": "HIGH", "c": "#f07a3e", "n": 18400, "u": "records extracted", "rows": [["rate limit", "bypassed", "f"], ["pagination", "unrestricted", "f"], ["access token", "held", "ok"]], "rq": 150, "lim": 120}]'>
+      <div class="ab-b">
+        <div class="ab-h"><span class="mono t">flow · <b class="fl"></b></span><span class="bdg"></span></div>
+        <div class="ab-big"><b class="count">0</b><span class="un"></span></div>
+        <div class="ab-rows"></div>
+        <div class="ab-meter"><div class="lab mono"><span>requests / s · <b class="rq">0</b></span><span class="lt"></span></div><div class="bar"><i></i><span class="lim"></span></div></div>
+      </div>
+      <div class="ab-dots"><s></s><s></s><s></s><s></s></div>
     </div>
   </div>
 

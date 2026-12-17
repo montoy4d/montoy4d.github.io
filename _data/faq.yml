@@ -2,19 +2,19 @@
 # q: pregunta completa · s: texto corto de la píldora · a: respuesta (admite enlaces)
 - q: ¿Mi negocio o proyecto es muy pequeño para esto?
   s: ¿Es muy pequeño mi proyecto?
-  a: No. Los ataques automatizados no eligen por tamaño, buscan cualquier aplicación con fallas. Trabajo con negocios pequeños, startups y proyectos personales, y ajusto el alcance a lo que realmente necesitas.
+  a: No. Los ataques automatizados no eligen por tamaño, buscan cualquier sistema con fallas. Trabajo con negocios pequeños, startups y proyectos personales, y ajusto el alcance a lo que realmente necesitas.
 
 - q: ¿No basta con un escaneo automático?
   s: ¿No basta un escaneo?
   a: Un escáner encuentra fallas conocidas, pero no entiende cómo funciona tu aplicación. No detecta, por ejemplo, que cambiando un número en la dirección se pueden ver los datos de otro cliente. En un pentest combino herramientas con el análisis de la lógica de tu aplicación, confirmo cada hallazgo y descarto los falsos positivos.
 
-- q: ¿Las pruebas pueden afectar mi aplicación?
-  s: ¿Puede afectar mi app?
+- q: ¿Las pruebas pueden afectar mis sistemas?
+  s: ¿Puede afectar mis sistemas?
   a: Las pruebas son controladas. No borro datos, no hago ataques de denegación de servicio y cada prueba se limita a demostrar el riesgo. Si lo prefieres, trabajo sobre un entorno de pruebas, y siempre acordamos un contacto para avisarte de inmediato ante cualquier imprevisto.
 
 - q: ¿Qué es caja negra y caja gris?
   s: ¿Caja negra o gris?
-  a: En caja negra pruebo tu aplicación sin cuentas, como lo haría un atacante externo. En caja gris me das cuentas de prueba y reviso también lo que podría hacer un usuario registrado, por ejemplo ver datos de otros usuarios. Si no sabes cuál elegir, te recomiendo la mejor opción para tu caso.
+  a: En caja negra pruebo tu aplicación sin cuentas, como lo haría un atacante externo. En caja gris me das cuentas de prueba y reviso también lo que podría hacer un usuario registrado, por ejemplo ver datos de otros usuarios. En infraestructura, la prueba puede hacerse solo desde internet, como un atacante externo, o también desde dentro con un acceso que tú me das. Si no sabes cuál elegir, te recomiendo la mejor opción para tu caso.
 
 - q: ¿Qué necesitas para empezar?
   s: ¿Qué necesitas para empezar?
@@ -22,11 +22,19 @@
 
 - q: ¿Cuánto cuesta?
   s: ¿Cuánto cuesta?
-  a: Depende del tamaño de tu aplicación y del alcance. Para darte un precio justo necesito conocer tu proyecto, por eso la <a href="/cotizar/">cotización</a> es gratis y sin compromiso.
+  a: Depende del tamaño de tus sistemas y del alcance. Para darte un precio justo necesito conocer tu proyecto, por eso la <a href="/cotizar/">cotización</a> es gratis y sin compromiso.
+
+- q: ¿Atacas sitios de otras personas?
+  s: ¿Atacas sitios de terceros?
+  a: No. Solo trabajo sobre sistemas propios del cliente y con autorización firmada.
+
+- q: ¿Qué pasa si encuentras algo grave durante las pruebas?
+  s: ¿Y si encuentras algo grave?
+  a: Te aviso de inmediato, sin esperar al informe, para que puedas actuar cuanto antes.
 
 - q: ¿Qué recibo al final?
   s: ¿Qué recibo al final?
-  a: Un informe con un resumen claro para quien toma las decisiones y el detalle técnico de cada hallazgo, con evidencias, nivel de riesgo y cómo corregirlo. Si lo necesitas, te lo explico en una reunión. El pentest incluye además un re-test sin costo dentro de los 30 días siguientes para verificar las correcciones.
+  a: Un informe con un resumen claro para quien toma las decisiones y el detalle técnico de cada hallazgo, con evidencias, nivel de riesgo y cómo corregirlo. Si lo necesitas, te lo explico en una reunión. Pentesting, Mapeo de exposición externa y Automatización ofensiva incluyen además un re-test sin costo dentro de los 30 días siguientes para verificar las correcciones.
 
 - q: ¿Trabajas con clientes fuera de Ecuador?
   s: ¿Trabajas fuera de Ecuador?

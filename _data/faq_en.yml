@@ -1,7 +1,7 @@
 # FAQ in English (same order as faq.yml).
 # q: full question · s: short pill text · a: answer (links allowed)
 - q: Do you work with small businesses?
-  s: Do you work with small businesses?
+  s: Small businesses?
   a: Yes. I work with small businesses, startups and personal projects, and I tailor the scope to what you actually need. Small projects are often less protected, which is why they are targets too.
 
 - q: Isn't an automated scan enough?

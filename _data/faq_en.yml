@@ -14,7 +14,7 @@
 
 - q: What are black box and gray box testing?
   s: Black box or gray box?
-  a: In black box testing I test your application without accounts, the way an external attacker would. In gray box testing you give me test accounts and I also check what a registered user could do, such as viewing other users' data. For infrastructure, testing can be done only from the internet, like an external attacker, or also from inside with access you give me. If you're not sure which to choose, I'll recommend the best option for your case.
+  a: In black box testing I test your application without accounts, the way an external attacker would. In gray box testing you give me test accounts and I also check what a registered user could do, such as viewing other users' data. For infrastructure, testing is done from the internet, the way an external attacker would. If you're not sure which to choose, I'll recommend the best option for your case.
 
 - q: What do you need from me to get started?
   s: How do we get started?

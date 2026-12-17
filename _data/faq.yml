@@ -14,7 +14,7 @@
 
 - q: ¿Qué es caja negra y caja gris?
   s: ¿Caja negra o gris?
-  a: En caja negra pruebo tu aplicación sin cuentas, como lo haría un atacante externo. En caja gris me das cuentas de prueba y reviso también lo que podría hacer un usuario registrado, por ejemplo ver datos de otros usuarios. En infraestructura, la prueba puede hacerse solo desde internet, como un atacante externo, o también desde dentro con un acceso que tú me das. Si no sabes cuál elegir, te recomiendo la mejor opción para tu caso.
+  a: En caja negra pruebo tu aplicación sin cuentas, como lo haría un atacante externo. En caja gris me das cuentas de prueba y reviso también lo que podría hacer un usuario registrado, por ejemplo ver datos de otros usuarios. En infraestructura, la prueba se hace desde internet, como lo haría un atacante externo. Si no sabes cuál elegir, te recomiendo la mejor opción para tu caso.
 
 - q: ¿Qué necesitas para empezar?
   s: ¿Qué necesitas para empezar?

@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign FD = include.data -%}{%- assign FL = include.file | default: "respuesta" -%}{%- assign FA = include.label | default: "Preguntas frecuentes" -%}{%- assign FS = include.sh | default: "preguntas.sh" -%}
 <div class="faq reveal">
-      <div class="fpills" role="tablist" aria-label="{{ FA }}">{% for f in FD %}<button type="button" role="tab" id="fp{{ forloop.index }}" aria-controls="fterm" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if forloop.first %} class="on"{% endif %}>{{ f.s }}</button>{% endfor %}</div>
+      <div class="fpills" role="tablist" aria-label="{{ FA }}">{% for f in FD %}<button type="button" role="tab" id="fp{{ forloop.index }}" aria-controls="fterm" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if forloop.first %} class="on"{% endif %}><b>{{ forloop.index | prepend: "0" | slice: -2, 2 }}</b>{{ f.s }}</button>{% endfor %}</div>
       <div class="term fterm" id="fterm" role="tabpanel" aria-live="polite">
         <div class="tbar"><i></i><i></i><i></i><span class="mono">{{ FS }}</span></div>
         <div class="tbody mono">

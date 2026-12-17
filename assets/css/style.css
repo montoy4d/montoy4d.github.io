@@ -814,3 +814,18 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 .abuse .ab-dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
 .abuse .ab-dots s{width:6px;height:6px;border-radius:50%;background:#2a2a30;transition:background .3s,width .3s}
 .abuse .ab-dots s.on{background:var(--red);width:16px;border-radius:3px}
+
+/* Preguntas frecuentes: índice a la izquierda + terminal */
+.faq{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:stretch}
+.faq .fpills{display:flex;flex-direction:column;gap:0;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden;-webkit-mask-image:none;mask-image:none}
+.faq .fpills:after{display:none}
+.faq .fpills button{flex:1 1 auto;min-height:40px;display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid #1d1d22;border-radius:0;padding:0 16px;text-align:left;background:transparent;position:relative;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.faq .fpills button:last-child{border-bottom:0}
+.faq .fpills button b{font:600 11px var(--mono);color:#4a4a52;transition:color .15s}
+.faq .fpills button:hover{background:rgba(255,255,255,.02)}
+.faq .fpills button.on{background:rgba(224,52,63,.08);color:#fff;border-color:#1d1d22}
+.faq .fpills button.on b{color:var(--red)}
+.faq .fpills button.on:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red)}
+.faq .fpills button:focus-visible{outline-offset:-2px}
+.faq .fterm{margin:0;display:flex;flex-direction:column}.faq .fterm .tbody{flex:1}
+@media (max-width:900px){.faq{grid-template-columns:1fr}.faq .fpills button{min-height:44px;padding:0 16px;font-size:14.5px}}

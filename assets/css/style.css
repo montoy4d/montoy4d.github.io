@@ -456,3 +456,8 @@ section{border-top:1px solid rgba(255,255,255,.06)}
 @media (max-width:820px){.sends{flex-direction:column}}
 .tact .mail svg{width:17px;height:17px;color:var(--mut)}
 .lng a{padding:10px 10px}
+
+/* Certificaciones: 4 tarjetas en una sola fila, sin huecos */
+.certs.n4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.certs.n4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.certs.n4{grid-template-columns:1fr}}

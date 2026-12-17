@@ -11,21 +11,21 @@ description: "Certificaciones profesionales, competencias CTF y cursos completad
   <p class="lead">Lo que he validado, lo que estoy preparando y dónde he competido.</p>
 
   <h2 class="ch reveal">Profesionales</h2>
-  <div class="certs">
+  <div class="certs n{{ c.profesionales | size }}">
   {% for x in c.profesionales %}
     <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st prog">{{ x.estado }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
   {% endfor %}
   </div>
 
   <h2 class="ch reveal">Competencias CTF y hackathons</h2>
-  <div class="certs">
+  <div class="certs n{{ c.competencias | size }}">
   {% for x in c.competencias %}
     <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.detalle %}<p class="det">{{ x.detalle }}</p>{% endif %}{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
   {% endfor %}
   </div>
 
   <h2 class="ch reveal">Cursos completados</h2>
-  <div class="certs">
+  <div class="certs n{{ c.cursos | size }}">
   {% for x in c.cursos %}
     <div class="cert reveal" style="--c:{{ x.color | default: '#e0343f' }}"><span class="st">{{ x.fecha }}</span><h3>{{ x.nombre }}</h3><p>{{ x.emisor }}</p>{% if x.url %}<a class="more" href="{{ x.url }}">Ver credencial →</a>{% endif %}</div>
   {% endfor %}

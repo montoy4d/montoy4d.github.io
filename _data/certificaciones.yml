@@ -44,6 +44,12 @@ competencias:
     url: https://starfieldlabs.ai/certificates/SL-M940-BXKA-6J5A
 
 cursos:
+  - nombre: Ethical Hacker
+    emisor: Cisco Networking Academy
+    color: "#049fd9"
+    fecha: dic. 2026
+    fecha_en: Dec 2026
+    url: https://www.credly.com/badges/a4bef8f6-0ee7-4324-8419-225d52cdd825/public_url
   - nombre: Introducción a Linux
     nombre_en: Introduction to Linux
     emisor: Hack4u

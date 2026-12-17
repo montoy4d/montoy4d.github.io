@@ -8,8 +8,8 @@ title: "Montoy4d"
     <div class="hgrid">
     <div class="hcol">
     <p class="prompt">root<span class="r">@</span>montoy4d:~# <span data-type="whoami">whoami</span><span class="cur"></span></p>
-    <h1 class="reveal">Tu aplicación,<br>vista por un <span class="r glitch" data-text="atacante">atacante</span></h1>
-    <p class="lead reveal">Pruebas de penetración sobre aplicaciones web y API para encontrar las vulnerabilidades antes de que alguien las aproveche, con un informe claro de cómo corregirlas.</p>
+    <h1 class="reveal">Tus sistemas,<br>vistos por un <span class="r glitch" data-text="atacante">atacante</span></h1>
+    <p class="lead reveal">Ejecuto ataques reales y controlados contra tus sistemas para encontrar sus vulnerabilidades antes que nadie, con un informe claro de cómo corregirlas.</p>
     <div class="cta reveal">
       <a class="btn" href="#contacto">Hablemos de tu proyecto</a>
       <a class="btn ghost" href="#servicios">Ver servicios</a>
@@ -24,13 +24,13 @@ title: "Montoy4d"
         <i class="ln2 w9"></i><i class="ln2 w6"></i>
       </div>
       <div class="doc d2">
-        <div class="dh"><span>Resumen ejecutivo</span></div>
+        <div class="dh"><span>Hallazgo 04</span><em class="sev hi">Alto</em></div>
+        <b class="dt2">Base de datos expuesta a internet</b>
         <i class="ln2 w9"></i><i class="ln2 w8"></i><i class="ln2 w5"></i>
-        <div class="bars">
-          <div><span>Crítico</span><i style="--w:70%;--c:#e0343f"></i></div>
-          <div><span>Alto</span><i style="--w:88%;--c:#f07a3e"></i></div>
-          <div><span>Medio</span><i style="--w:55%;--c:#e5b567"></i></div>
-          <div><span>Bajo</span><i style="--w:35%;--c:#6f9be0"></i></div>
+        <div class="ports">
+          <div><span>22/tcp</span><span>ssh</span><b>abierto</b></div>
+          <div><span>443/tcp</span><span>https</span><b>abierto</b></div>
+          <div class="x"><span>3306/tcp</span><span>mysql</span><b>expuesto</b></div>
         </div>
         <i class="ln2 w9"></i><i class="ln2 w7"></i>
       </div>
@@ -51,7 +51,7 @@ title: "Montoy4d"
     <div class="flow reveal">
       <div class="fl-track"><i></i></div>
       <div class="fl-step"><span class="fl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><p class="fl-n mono">01 · alcance</p><h3>Definimos el objetivo</h3><p>Con autorización firmada</p></div>
-      <div class="fl-step"><span class="fl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><p class="fl-n mono">02 · pruebas</p><h3>Pruebo como atacante</h3><p>Del reconocimiento al impacto</p></div>
+      <div class="fl-step"><span class="fl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><p class="fl-n mono">02 · ataque</p><h3>Exploto las vulnerabilidades</h3><p>Del reconocimiento al impacto</p></div>
       <div class="fl-step"><span class="fl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5z"/><path d="M14 3v4.5h4.5M9 13.5l2 2 4-4"/></svg></span><p class="fl-n mono">03 · informe</p><h3>Entrego el informe</h3><p>Evidencias y cómo corregir</p></div>
     </div>
   </div>
@@ -63,30 +63,34 @@ title: "Montoy4d"
   <div class="wrap">
     <p class="mono kicker"><span class="r">$</span> ./servicios --list</p>
     <h2 class="reveal">Qué puedo hacer por tu proyecto</h2>
-    <div class="grid g2">
+    <div class="grid g2 svcs">
       <div class="card reveal"><span class="n mono">01</span>
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="M24 24L37 11"/></svg></div>
         <h3>Mapeo de exposición externa</h3>
         <p>Descubro todo lo que tu proyecto expone en internet y que un atacante podría usar para entrar.</p>
-        <a class="more" href="{{ '/cotizar/?s=exposicion' | relative_url }}">Cotizar →</a>
+        <ul class="kinds mono"><li>Subdominios</li><li>Paneles expuestos</li><li>Filtraciones</li></ul>
+        <div class="acts"><a class="btn ghost sm" href="{{ '/servicios/mapeo-de-exposicion/' | relative_url }}">Ver detalles</a><a class="btn sm" href="{{ '/cotizar/?s=exposicion' | relative_url }}">Cotizar</a></div>
       </div>
       <div class="card reveal feat"><span class="bdg mono">Más completo · incluye re-test</span>
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12L6 24l11 12M31 12l11 12-11 12M27 9l-6 30"/></svg></div>
-        <h3>Pentest web y API</h3>
-        <p>Pruebas de caja negra o gris para encontrar y explotar vulnerabilidades antes de que lo haga un atacante.</p>
-        <a class="more" href="{{ '/cotizar/?s=pentest' | relative_url }}">Cotizar →</a>
+        <h3>Pentesting</h3>
+        <p>Ataco tus aplicaciones, APIs y servidores en caja negra o gris para encontrar y explotar sus vulnerabilidades antes que nadie.</p>
+        <ul class="kinds mono"><li>Web &amp; API</li><li>Infraestructura</li></ul>
+        <div class="acts"><a class="btn ghost sm" href="{{ '/servicios/pentesting/' | relative_url }}">Ver detalles</a><a class="btn sm" href="{{ '/cotizar/?s=pentest' | relative_url }}">Cotizar</a></div>
       </div>
       <div class="card reveal"><span class="n mono">03</span>
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24a16 16 0 1 1-5-11.6"/><path d="M40 6v8h-8"/><path d="M18 24l4 4 8-8"/></svg></div>
         <h3>Re-test de correcciones</h3>
         <p>Verifico que cada fallo reportado quedó corregido y que la solución no abrió nuevas brechas.</p>
-        <a class="more" href="{{ '/cotizar/?s=retest' | relative_url }}">Cotizar →</a>
+        <ul class="kinds mono"><li>Corregido</li><li>Parcial</li><li>No corregido</li></ul>
+        <div class="acts"><a class="btn ghost sm" href="{{ '/servicios/re-test/' | relative_url }}">Ver detalles</a><a class="btn sm" href="{{ '/cotizar/?s=retest' | relative_url }}">Cotizar</a></div>
       </div>
       <div class="card reveal"><span class="n mono">04</span>
-        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="3"/><path d="M13 19l7 5-7 5M24 30h10"/></svg></div>
-        <h3>Automatización y extracción de datos</h3>
-        <p>Analizo el flujo de tu sistema y creo scripts que automatizan tareas, extraen reportes y recopilan datos.</p>
-        <a class="more" href="{{ '/cotizar/?s=automatizacion' | relative_url }}">Cotizar →</a>
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-2 1.5)"><path d="M22 5.8L9 11v11c0 9.4 6.1 17.3 13 20.6L20 33l5-9-6-8z"/></g><g transform="translate(2 -1.5)"><path d="M26 5.8L39 11v11c0 9.4-6.1 17.3-13 20.6L24 33l5-9-6-8z"/></g></svg></div>
+        <h3>Automatización ofensiva</h3>
+        <p>Construyo ataques automatizados a la medida de tu sitio para comprobar si tus defensas contra bots resisten a un atacante real.</p>
+        <ul class="kinds mono"><li>Captcha</li><li>Límite de peticiones</li><li>Registros masivos</li></ul>
+        <div class="acts"><a class="btn ghost sm" href="{{ '/servicios/automatizacion-ofensiva/' | relative_url }}">Ver detalles</a><a class="btn sm" href="{{ '/cotizar/?s=automatizacion' | relative_url }}">Cotizar</a></div>
       </div>
     </div>
   </div>

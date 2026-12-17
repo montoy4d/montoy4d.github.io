@@ -1,0 +1,65 @@
+---
+layout: default
+ref: svc-exposure
+title: "Mapeo de exposición externa"
+description: "Descubro todo lo que tu proyecto expone en internet y que un atacante podría usar para entrar."
+---
+<div class="wrap page wide sd">
+  <a class="back mono" href="{{ '/#servicios' | relative_url }}">← servicios</a>
+  <div class="sd-hero">
+    <div>
+      <p class="mono kicker"><span class="r">$</span> ./mapeo-de-exposicion --info</p>
+      <h1>Mapeo de exposición externa</h1>
+      <p class="lead">Antes de atacar, un atacante investiga. Hago ese mismo reconocimiento sobre tu proyecto para descubrir subdominios olvidados, paneles abiertos, correos falsificables y credenciales filtradas, sin afectar tus sistemas.</p>
+      <ul class="sd-chips mono"><li>Sin afectar tus sistemas</li><li>Re-test incluido</li><li>OSINT</li></ul>
+    </div>
+    <div class="viz radar" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs><radialGradient id="sw" cx="50%" cy="50%" r="50%"><stop offset="52%" stop-color="rgba(224,52,63,0)"/><stop offset="100%" stop-color="rgba(224,52,63,.26)"/></radialGradient></defs>
+        <g class="rings"><circle cx="150" cy="150" r="38"/><circle cx="150" cy="150" r="76"/><circle cx="150" cy="150" r="114"/><circle cx="150" cy="150" r="146"/></g>
+        <g class="cross"><line x1="150" y1="6" x2="150" y2="294"/><line x1="6" y1="150" x2="294" y2="150"/></g>
+        <circle class="hub" cx="150" cy="150" r="2.5"/>
+        <g class="sweep"><path d="M150 150 L150 6 A144 144 0 0 1 256 54 Z" fill="url(#sw)"/><line x1="150" y1="150" x2="150" y2="6" class="lead"/></g>
+        <g class="blip b1" transform="translate(169.7 76.6)"><circle class="ring" r="4"/><circle class="dot" r="2.5"/></g>
+        <g class="blip x b2" transform="translate(257.1 111.0)"><circle class="ring" r="4.5"/><circle class="dot" r="3"/></g>
+        <g class="blip b3" transform="translate(212.3 193.6)"><circle class="ring" r="4"/><circle class="dot" r="2.5"/></g>
+        <g class="blip b4" transform="translate(189.0 257.1)"><circle class="ring" r="4"/><circle class="dot" r="2.5"/></g>
+        <g class="blip x b5" transform="translate(117.9 218.9)"><circle class="ring" r="4.5"/><circle class="dot" r="3"/></g>
+        <g class="blip b6" transform="translate(42.9 189.0)"><circle class="ring" r="4"/><circle class="dot" r="2.5"/></g>
+        <g class="blip b7" transform="translate(84.2 112.0)"><circle class="ring" r="4"/><circle class="dot" r="2.5"/></g>
+      </svg>
+    </div>
+    </div>
+    </div>
+  </div>
+
+  <p class="mono kicker"><span class="r">$</span> ls ./superficie</p>
+  <h2 class="reveal">Qué descubro</h2>
+  <div class="sd-grid">
+    <div class="card reveal"><span class="n mono">01</span><b>Subdominios olvidados</b><p>Sistemas de pruebas, versiones antiguas o servicios que nadie recuerda que siguen en línea.</p></div>
+    <div class="card reveal"><span class="n mono">02</span><b>Paneles y accesos expuestos</b><p>Paneles de administración, accesos remotos y bases de datos visibles desde internet.</p></div>
+    <div class="card reveal"><span class="n mono">03</span><b>Seguridad del correo</b><p>Si alguien puede enviar correos haciéndose pasar por tu empresa.</p></div>
+    <div class="card reveal"><span class="n mono">04</span><b>Credenciales filtradas</b><p>Cuentas corporativas que aparecen en filtraciones públicas.</p></div>
+    <div class="card reveal"><span class="n mono">05</span><b>Tecnologías y versiones</b><p>Software visible desde afuera con vulnerabilidades conocidas.</p></div>
+    <div class="card reveal"><span class="n mono">06</span><b>Archivos y datos públicos</b><p>Documentos, respaldos o repositorios que quedaron accesibles sin querer.</p></div>
+  </div>
+
+  <p class="mono kicker"><span class="r">$</span> cat ./entregables</p>
+  <h2 class="reveal">Qué recibes</h2>
+  <div class="deliv">
+    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="dn">01</span><b>Mapa de tu exposición</b><p>Todo lo que tu proyecto deja ver en internet, ordenado y explicado.</p></div>
+    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20z"/><path d="M12 10v5M12 18h.01"/></svg></span><span class="dn">02</span><b>Riesgo de cada hallazgo</b><p>Qué podría hacer un atacante con cada cosa que encontré.</p></div>
+    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="dn">03</span><b>Cómo reducirla</b><p>Pasos concretos para cerrar lo que no debería estar expuesto.</p></div>
+    <div class="dv reveal last"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 3v4h-4"/></svg></span><span class="dn">04</span><b>Re-test incluido</b><p>Verifico que lo que cerraste ya no se ve desde afuera.</p></div>
+  </div>
+
+  <div class="sd-cta reveal">
+    <div>
+      <p class="mono kicker"><span class="r">$</span> ./cotizar --mapeo</p>
+      <h2>¿Sabes todo lo que tu proyecto deja ver?</h2>
+      <p>Cuéntame sobre tu dominio y te preparo una propuesta a medida.</p>
+    </div>
+    <a class="btn qbtn big" href="{{ '/cotizar/?s=exposicion' | relative_url }}">Cotizar <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+

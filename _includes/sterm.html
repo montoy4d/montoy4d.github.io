@@ -1,0 +1,21 @@
+<script>
+/* Terminal animada de las páginas de servicio: recorre los escenarios de <script class="sdata"> en bucle.
+   Cada línea es [tipo, texto]: c = comando (se escribe), o = salida, w = alerta, ok = correcto, f = hallazgo [etiqueta, título, color opcional: ok | hi]. */
+(function(){
+  var box=document.querySelector('.sterm .stb'),data=document.querySelector('.sdata');
+  if(!box||!data)return;
+  var sc=JSON.parse(data.textContent),k=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function line(t,txt){var p=document.createElement('p');p.className=t;if(t==='f'){var b=document.createElement('b');b.textContent=txt[0];if(txt[2])b.className=txt[2];p.appendChild(b);p.appendChild(document.createTextNode(' '+txt[1]));}else p.textContent=txt;box.appendChild(p);return p;}
+  function run(){
+    var L=sc[k%sc.length],i=0;k++;box.innerHTML='';
+    if(still){L.forEach(function(l){line(l[0],l[1]);});return;}
+    (function next(){
+      if(i>=L.length){var cur=document.createElement('i');cur.className='k';box.lastChild.appendChild(cur);setTimeout(function(){box.classList.add('out');setTimeout(function(){box.classList.remove('out');run();},450);},3200);return;}
+      var l=L[i++];
+      if(l[0]==='c'){var p=line('c',''),s=l[1],j=0;(function ty(){p.textContent=s.slice(0,++j);if(j<s.length)setTimeout(ty,38);else setTimeout(next,420);})();}
+      else{var q=line(l[0],l[1]);q.classList.add('pop');setTimeout(next,l[0]==='f'?650:330);}
+    })();
+  }
+  run();
+})();
+</script>

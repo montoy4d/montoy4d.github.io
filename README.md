@@ -2,7 +2,6 @@
 
 <img src="assets/img/gorra.png" width="120" alt="montoy4d">
 
-<code>root@montoy4d:~# whoami</code>
 
 ### Seguridad Ofensiva
 **Tus sistemas, vistos por un atacante.**

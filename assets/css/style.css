@@ -85,6 +85,7 @@ h2{font-size:clamp(28px,3.6vw,38px);letter-spacing:-.6px;margin:0 0 36px;line-he
 .prose h3{font-size:20px;margin:30px 0 10px}
 .prose p,.prose li{color:#d0d0d6}
 .prose img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+.prose img.sin-borde{border:0;border-radius:0}
 .prose blockquote{margin:24px 0;padding:6px 20px;border-left:3px solid var(--red);color:var(--mut)}
 .prose hr{
   height:1px;border:0;margin:40px 0;

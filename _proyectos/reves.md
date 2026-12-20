@@ -1,7 +1,7 @@
 ---
 title: "Reves"
 description: "El expediente completo de cada pentest, local y cifrado: alcance, bitácora, CVSS 4.0 e informes listos sin nube ni telemetría."
-date: 2026-12-13
+date: 2026-12-20
 tags: [pentest, cifrado, informes]
 ---
 El expediente completo de cada pentest, local y cifrado.

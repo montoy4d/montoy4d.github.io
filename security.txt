@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /.well-known/security.txt
+sitemap: false
+---
+Contact: mailto:{{ site.email }}
+{%- comment %} La caducidad se renueva sola con cada publicación: 350 días desde la última. {% endcomment %}
+{%- assign fin = site.time | date: '%s' | plus: 30240000 %}
+Expires: {{ fin | date: '%Y-%m-%d' }}T00:00:00Z
+Preferred-Languages: es, en
+Canonical: {{ site.url }}/.well-known/security.txt

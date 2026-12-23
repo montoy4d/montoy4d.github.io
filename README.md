@@ -15,16 +15,16 @@
 
 ---
 
-Ejecuto ataques reales y controlados contra tus sistemas para encontrar sus vulnerabilidades antes que nadie, con un informe claro de cómo corregirlas. Todo con autorización firmada.
+Ejecuto ataques reales y controlados contra tus sistemas para encontrar sus vulnerabilidades antes de que un atacante las explote, con un informe claro de cómo corregirlas. Todo con autorización firmada.
 
 ### `$ ./servicios --list`
 
 | | Servicio | Qué obtienes |
 |:-:|---|---|
 | 💻 | [**Pentesting**](https://montoy4d.com/servicios/pentesting/) | Ataques a tus aplicaciones, APIs y servidores (Web & API e Infraestructura), en caja negra o gris, con re-test incluido |
-| 🔎 | [**Mapeo de exposición externa**](https://montoy4d.com/servicios/mapeo-de-exposicion/) | Todo lo que tu proyecto expone en internet y un atacante podría usar, con re-test incluido |
-| 🔁 | [**Re-test de correcciones**](https://montoy4d.com/servicios/re-test/) | Confirmación de que cada fallo quedó corregido (Corregido · Parcial · No corregido) |
+| 🔎 | [**Evaluación de exposición externa**](https://montoy4d.com/servicios/evaluacion-de-exposicion/) | Todo lo que tu proyecto expone en internet y un atacante podría usar, con re-test incluido |
 | 🛡️ | [**Automatización ofensiva**](https://montoy4d.com/servicios/automatizacion-ofensiva/) | Ataques automatizados a la medida de tu sitio para comprobar si tus defensas contra bots resisten, con re-test incluido |
+| 🔁 | [**Re-test de correcciones**](https://montoy4d.com/servicios/re-test/) | Confirmación de que cada fallo quedó corregido (Corregido · Parcial · No corregido) |
 
 Cada servicio se cotiza desde el [formulario](https://montoy4d.com/cotizar/): unas preguntas rápidas y la solicitud llega directo por WhatsApp.
 
@@ -39,7 +39,7 @@ Informe ejecutivo y técnico con evidencias, nivel de riesgo (CVSS) y cómo corr
 | 📝 | [**Writeups**](https://montoy4d.com/writeups/) | Laboratorios, máquinas y CTF resueltos paso a paso |
 | 💬 | [**Blog**](https://montoy4d.com/blog/) | Ideas y actualidad sobre ciberseguridad, tecnología y privacidad |
 | 🧪 | [**Proyectos**](https://montoy4d.com/proyectos/) | Herramientas, automatizaciones e investigaciones propias |
-| 👤 | [**Sobre mí**](https://montoy4d.com/sobre-mi/) | Quién soy, certificaciones y competencias |
+| 👤 | [**Sobre mí**](https://montoy4d.com/sobre-mi/) | Quién soy, competencias y formación |
 
 ### `$ cat ~/logros.txt`
 
@@ -50,7 +50,7 @@ Informe ejecutivo y técnico con evidencias, nivel de riesgo (CVSS) y cómo corr
 
 ### `$ cat ~/sitio.txt`
 
-Sitio bilingüe (ES/EN) hecho con Jekyll y publicado en GitHub Pages. Diseño propio en negro y rojo, sin dependencias de frameworks.
+Sitio bilingüe (ES/EN) hecho con Jekyll y publicado en GitHub Pages. Diseño propio en gris oscuro y rojo, sin dependencias de frameworks.
 
 ## Contacto
 

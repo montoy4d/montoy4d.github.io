@@ -2,7 +2,7 @@
 layout: default
 ref: svc-retest
 title: "Fix re-test"
-description: "I verify that every reported issue was fixed and that the fix did not open new gaps."
+description: "I verify that every reported issue was fixed and that the fix cannot be easily bypassed."
 ---
 <div class="wrap page wide sd">
   <a class="back mono" href="{{ '/en/#services' | relative_url }}">← services</a>
@@ -10,15 +10,15 @@ description: "I verify that every reported issue was fixed and that the fix did 
     <div>
       <p class="mono kicker"><span class="r">$</span> ./re-test --info</p>
       <h1>Fix re-test</h1>
-      <p class="lead">Fixing doesn't always mean closing. I attack every reported issue again to confirm the fix works and didn't open new gaps, no matter whether the original report was mine, from another provider or from your team.</p>
+      <p class="lead">Fixing doesn't always mean closing. I attack every reported issue again to confirm the fix works and can't be easily bypassed, no matter whether the original report was mine, from another provider or from your team.</p>
       <ul class="sd-chips mono"><li>Any report</li><li>Status per finding</li><li>Fresh evidence</li></ul>
     </div>
     <div class="viz scanlist" aria-hidden="true">
       <svg viewBox="0 0 300 300">
-        <g class="row" transform="translate(0 66)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:0.35s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><rect class="bar" x="74" y="-5" width="150" height="10" rx="5"/><rect class="bar s" x="230" y="-5" width="40" height="10" rx="5"/></g>
-        <g class="row" transform="translate(0 126)"><rect class="st pa" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin pa" style="--d:1.38s"><path class="gi" d="M-5 1c2-4 5 4 10 0" fill="none"/></g><rect class="bar" x="74" y="-5" width="150" height="10" rx="5"/><rect class="bar s" x="230" y="-5" width="30" height="10" rx="5"/></g>
-        <g class="row" transform="translate(0 186)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:2.42s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><rect class="bar" x="74" y="-5" width="150" height="10" rx="5"/><rect class="bar s" x="230" y="-5" width="36" height="10" rx="5"/></g>
-        <g class="row" transform="translate(0 246)"><rect class="st no" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin no" style="--d:3.45s"><path class="gi" d="M-4 -4l8 8M4 -4l-8 8"/></g><rect class="bar" x="74" y="-5" width="150" height="10" rx="5"/><rect class="bar s" x="230" y="-5" width="24" height="10" rx="5"/></g>
+        <g class="row" transform="translate(0 66)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:0.35s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><text x="70" y="-1">Broken access in the API</text><text class="es" x="70" y="15">Fixed</text><path class="ln" d="M20 30H280"/></g>
+        <g class="row" transform="translate(0 126)"><rect class="st pa" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin pa" style="--d:1.38s"><path class="gi" d="M-5 1c2-4 5 4 10 0" fill="none"/></g><text x="70" y="-1">Panel with no attempt limit</text><text class="es" x="70" y="15">Partial</text><path class="ln" d="M20 30H280"/></g>
+        <g class="row" transform="translate(0 186)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:2.42s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><text x="70" y="-1">SQL injection in search</text><text class="es" x="70" y="15">Fixed</text><path class="ln" d="M20 30H280"/></g>
+        <g class="row" transform="translate(0 246)"><rect class="st no" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin no" style="--d:3.45s"><path class="gi" d="M-4 -4l8 8M4 -4l-8 8"/></g><text x="70" y="-1">Exposed database</text><text class="es" x="70" y="15">Not fixed</text><path class="ln" d="M20 30H280"/></g>
         <g class="scan" style="--d:0s"><line x1="18" x2="282" y1="0" y2="0"/></g>
       </svg>
     </div>
@@ -27,7 +27,7 @@ description: "I verify that every reported issue was fixed and that the fix did 
   <p class="mono kicker"><span class="r">$</span> ./re-test --status</p>
   <h2 class="reveal">Every finding, with its status</h2>
   <div class="sd-grid st3">
-    <div class="card reveal"><b><span class="tag ok">FIXED</span></b><p>The original attack no longer works and the fix left no other doors open.</p></div>
+    <div class="card reveal"><b><span class="tag ok">FIXED</span></b><p>The original attack no longer works and the fix withstands reasonable variants.</p></div>
     <div class="card reveal"><b><span class="tag hi">PARTIAL</span></b><p>The risk went down, but there's still a way to exploit it. I explain what's missing.</p></div>
     <div class="card reveal"><b><span class="tag">NOT FIXED</span></b><p>The issue is still there. I show you the fresh evidence and how to resolve it.</p></div>
   </div>
@@ -37,7 +37,7 @@ description: "I verify that every reported issue was fixed and that the fix did 
   <div class="deliv">
     <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M8.5 12.5l2.2 2.2 4.8-4.8"/></svg></span><span class="dn">01</span><b>Closure report</b><p>The final status of every finding in a single document.</p></div>
     <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/><path d="M8.5 11l2 2 3.5-3.5"/></svg></span><span class="dn">02</span><b>Updated evidence</b><p>Fresh proof of whether each fix works or not.</p></div>
-    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M12 8l-1.5 4h3L12 16"/></svg></span><span class="dn">03</span><b>New gaps</b><p>If a fix opened another issue, I report that too.</p></div>
+    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M12 8l-1.5 4h3L12 16"/></svg></span><span class="dn">03</span><b>New observations</b><p>If I notice signs of another issue while verifying, I mention it so it can be assessed separately.</p></div>
     <div class="dv reveal last"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15.5 17.5l2 2 4-4"/></svg></span><span class="dn">04</span><b>What's left to fix</b><p>Clear recommendations for whatever is still pending.</p></div>
   </div>
 

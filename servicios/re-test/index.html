@@ -2,7 +2,7 @@
 layout: default
 ref: svc-retest
 title: "Re-test de correcciones"
-description: "Verifico que cada fallo reportado quedó corregido y que la solución no abrió nuevas brechas."
+description: "Verifico que cada fallo reportado quedó corregido y que la solución no se puede eludir fácilmente."
 ---
 <div class="wrap page wide sd">
   <a class="back mono" href="{{ '/#servicios' | relative_url }}">← servicios</a>
@@ -10,15 +10,15 @@ description: "Verifico que cada fallo reportado quedó corregido y que la soluci
     <div>
       <p class="mono kicker"><span class="r">$</span> ./re-test --info</p>
       <h1>Re-test de correcciones</h1>
-      <p class="lead">Corregir no siempre significa cerrar. Vuelvo a atacar cada fallo reportado para confirmar que la corrección funciona y que no abrió nuevas brechas, sin importar si el informe original fue mío, de otro proveedor o de tu equipo.</p>
+      <p class="lead">Corregir no siempre significa cerrar. Vuelvo a atacar cada fallo reportado para confirmar que la corrección funciona y que no se puede eludir fácilmente, sin importar si el informe original fue mío, de otro proveedor o de tu equipo.</p>
       <ul class="sd-chips mono"><li>Cualquier informe</li><li>Estado por hallazgo</li><li>Evidencia nueva</li></ul>
     </div>
     <div class="viz scanlist" aria-hidden="true">
       <svg viewBox="0 0 300 300">
-        <g class="row" transform="translate(0 66)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:0.35s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><rect class="bar" x="74" y="-5" width="150" height="10" rx="5"/><rect class="bar s" x="230" y="-5" width="40" height="10" rx="5"/></g>
-        <g class="row" transform="translate(0 126)"><rect class="st pa" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin pa" style="--d:1.38s"><path class="gi" d="M-5 1c2-4 5 4 10 0" fill="none"/></g><rect class="bar" x="74" y="-5" width="150" height="10" rx="5"/><rect class="bar s" x="230" y="-5" width="30" height="10" rx="5"/></g>
-        <g class="row" transform="translate(0 186)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:2.42s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><rect class="bar" x="74" y="-5" width="150" height="10" rx="5"/><rect class="bar s" x="230" y="-5" width="36" height="10" rx="5"/></g>
-        <g class="row" transform="translate(0 246)"><rect class="st no" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin no" style="--d:3.45s"><path class="gi" d="M-4 -4l8 8M4 -4l-8 8"/></g><rect class="bar" x="74" y="-5" width="150" height="10" rx="5"/><rect class="bar s" x="230" y="-5" width="24" height="10" rx="5"/></g>
+        <g class="row" transform="translate(0 66)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:0.35s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><text x="70" y="-1">Acceso roto en la API</text><text class="es" x="70" y="15">Corregido</text><path class="ln" d="M20 30H280"/></g>
+        <g class="row" transform="translate(0 126)"><rect class="st pa" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin pa" style="--d:1.38s"><path class="gi" d="M-5 1c2-4 5 4 10 0" fill="none"/></g><text x="70" y="-1">Panel sin límite de intentos</text><text class="es" x="70" y="15">Parcial</text><path class="ln" d="M20 30H280"/></g>
+        <g class="row" transform="translate(0 186)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:2.42s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><text x="70" y="-1">Inyección SQL en búsqueda</text><text class="es" x="70" y="15">Corregido</text><path class="ln" d="M20 30H280"/></g>
+        <g class="row" transform="translate(0 246)"><rect class="st no" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin no" style="--d:3.45s"><path class="gi" d="M-4 -4l8 8M4 -4l-8 8"/></g><text x="70" y="-1">Base de datos expuesta</text><text class="es" x="70" y="15">No corregido</text><path class="ln" d="M20 30H280"/></g>
         <g class="scan" style="--d:0s"><line x1="18" x2="282" y1="0" y2="0"/></g>
       </svg>
     </div>
@@ -27,7 +27,7 @@ description: "Verifico que cada fallo reportado quedó corregido y que la soluci
   <p class="mono kicker"><span class="r">$</span> ./re-test --estados</p>
   <h2 class="reveal">Cada hallazgo, con su estado</h2>
   <div class="sd-grid st3">
-    <div class="card reveal"><b><span class="tag ok">CORREGIDO</span></b><p>El ataque original ya no funciona y la corrección no dejó otras puertas abiertas.</p></div>
+    <div class="card reveal"><b><span class="tag ok">CORREGIDO</span></b><p>El ataque original ya no funciona y la corrección resiste variantes razonables.</p></div>
     <div class="card reveal"><b><span class="tag hi">PARCIAL</span></b><p>El riesgo bajó, pero todavía existe una forma de explotarlo. Te explico qué falta.</p></div>
     <div class="card reveal"><b><span class="tag">NO CORREGIDO</span></b><p>El fallo sigue presente. Te muestro la evidencia nueva y cómo resolverlo.</p></div>
   </div>
@@ -37,7 +37,7 @@ description: "Verifico que cada fallo reportado quedó corregido y que la soluci
   <div class="deliv">
     <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M8.5 12.5l2.2 2.2 4.8-4.8"/></svg></span><span class="dn">01</span><b>Informe de cierre</b><p>El estado final de cada hallazgo en un solo documento.</p></div>
     <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/><path d="M8.5 11l2 2 3.5-3.5"/></svg></span><span class="dn">02</span><b>Evidencia actualizada</b><p>Pruebas nuevas de que cada corrección funciona o no.</p></div>
-    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M12 8l-1.5 4h3L12 16"/></svg></span><span class="dn">03</span><b>Nuevas brechas</b><p>Si una corrección abrió otro fallo, lo reporto también.</p></div>
+    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M12 8l-1.5 4h3L12 16"/></svg></span><span class="dn">03</span><b>Observaciones nuevas</b><p>Si noto indicios de otro fallo al verificar, los menciono para evaluarlos aparte.</p></div>
     <div class="dv reveal last"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15.5 17.5l2 2 4-4"/></svg></span><span class="dn">04</span><b>Qué falta corregir</b><p>Recomendaciones claras para lo que quedó pendiente.</p></div>
   </div>
 

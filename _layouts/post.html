@@ -2,10 +2,20 @@
 layout: default
 ---
 {%- assign PL = page.lang | default: site.lang -%}{%- assign PT = site.data.i18n[PL] -%}
-<article class="wrap page">
-  <a class="mono back" href="{{ PT.kinds[page.kind] | relative_url }}">← cd ../{{ PT.kind_names[page.kind] }}</a>
-  <h1>{{ page.title }}</h1>
-  <p class="meta mono">{{ page.date | date: PT.date }}{% if page.platform %} · {{ page.platform }}{% endif %}{% if page.difficulty %} · {{ page.difficulty }}{% endif %}</p>
-  {% if page.tags %}<p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}
+<article class="wrap page art">
+  <header>
+    <a class="mono back" href="{{ PT.kinds[page.kind] | relative_url }}">← cd ../{{ PT.kind_names[page.kind] }}</a>
+    <h1>{{ page.title }}</h1>
+    <p class="meta mono">{{ page.date | date: PT.date }}{% if page.platform %} · {{ page.platform }}{% endif %}{% if page.difficulty %} · {{ page.difficulty }}{% endif %}</p>
+  </header>
   <div class="prose">{{ content }}</div>
+  <aside class="lado">
+    <div id="indice" hidden><b>{% if PL == 'en' %}On this page{% else %}En esta página{% endif %}</b><nav></nav></div>
+    {% if page.tags %}<p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}
+  </aside>
 </article>
+<script>
+/* índice con los títulos del artículo */
+(function(){var c=document.getElementById('indice'),n=c.querySelector('nav'),h=document.querySelectorAll('.prose h2');
+  h.forEach(function(x,i){if(!x.id)x.id='s'+i;var a=document.createElement('a');a.href='#'+x.id;a.textContent=x.textContent;n.appendChild(a);});c.hidden=h.length<2;})();
+</script>

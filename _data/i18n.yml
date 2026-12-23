@@ -14,6 +14,8 @@ es:
     - [Sobre mí, /sobre-mi/]
   contact: Contacto
   contact_url: /#contacto
+  privacy: Privacidad
+  privacy_url: /privacidad/
   date: "%d/%m/%Y"
   kinds: {writeups: /writeups/, blog: /blog/, proyectos: /proyectos/}
   kind_names: {writeups: writeups, blog: blog, proyectos: proyectos}
@@ -32,6 +34,8 @@ en:
     - [About, /en/about/]
   contact: Contact
   contact_url: /en/#contact
+  privacy: Privacy
+  privacy_url: /en/privacy/
   date: "%b %-d, %Y"
   kinds: {writeups: /en/writeups/, blog: /en/blog/, proyectos: /en/projects/}
   kind_names: {writeups: writeups, blog: blog, proyectos: projects}

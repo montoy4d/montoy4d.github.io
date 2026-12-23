@@ -1,4 +1,5 @@
 # color: tono de la tarjeta al pasar el mouse (halo, borde y "Ver credencial").
+# Una certificación profesional aparece en la página en cuanto se le agrega su url.
 # Los campos *_en se usan en la versión en inglés; si faltan, se muestra el texto en español.
 profesionales:
   - nombre: eJPT · Junior Penetration Tester

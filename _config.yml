@@ -18,6 +18,7 @@ timezone: America/Guayaquil
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-redirect-from
 collections:
   writeups:
     output: true

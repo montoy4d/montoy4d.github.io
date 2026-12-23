@@ -13,15 +13,7 @@ description: "I verify that every reported issue was fixed and that the fix cann
       <p class="lead">Fixing doesn't always mean closing. I attack every reported issue again to confirm the fix works and can't be easily bypassed, no matter whether the original report was mine, from another provider or from your team.</p>
       <ul class="sd-chips mono"><li>Any report</li><li>Status per finding</li><li>Fresh evidence</li></ul>
     </div>
-    <div class="viz scanlist" aria-hidden="true">
-      <svg viewBox="0 0 300 300">
-        <g class="row" transform="translate(0 66)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:0.35s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><text x="70" y="-1">Broken access in the API</text><text class="es" x="70" y="15">Fixed</text><path class="ln" d="M20 30H280"/></g>
-        <g class="row" transform="translate(0 126)"><rect class="st pa" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin pa" style="--d:1.38s"><path class="gi" d="M-5 1c2-4 5 4 10 0" fill="none"/></g><text x="70" y="-1">Panel with no attempt limit</text><text class="es" x="70" y="15">Partial</text><path class="ln" d="M20 30H280"/></g>
-        <g class="row" transform="translate(0 186)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:2.42s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><text x="70" y="-1">SQL injection in search</text><text class="es" x="70" y="15">Fixed</text><path class="ln" d="M20 30H280"/></g>
-        <g class="row" transform="translate(0 246)"><rect class="st no" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin no" style="--d:3.45s"><path class="gi" d="M-4 -4l8 8M4 -4l-8 8"/></g><text x="70" y="-1">Exposed database</text><text class="es" x="70" y="15">Not fixed</text><path class="ln" d="M20 30H280"/></g>
-        <g class="scan" style="--d:0s"><line x1="18" x2="282" y1="0" y2="0"/></g>
-      </svg>
-    </div>
+    <canvas class="sd-graf hoja" data-g="informe" role="img" aria-label="Report whose findings change to fixed or partial"></canvas>
   </div>
 
   <p class="mono kicker"><span class="r">$</span> ./re-test --status</p>
@@ -50,4 +42,4 @@ description: "I verify that every reported issue was fixed and that the fix cann
     <a class="btn qbtn big" href="{{ '/en/quote/?s=retest' | relative_url }}">Get a quote <span aria-hidden="true">→</span></a>
   </div>
 </div>
-{% include vizdrive.html %}
+<script src="{{ '/assets/js/graficos.js' | relative_url }}" defer></script>

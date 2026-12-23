@@ -13,15 +13,7 @@ description: "Verifico que cada fallo reportado quedó corregido y que la soluci
       <p class="lead">Corregir no siempre significa cerrar. Vuelvo a atacar cada fallo reportado para confirmar que la corrección funciona y que no se puede eludir fácilmente, sin importar si el informe original fue mío, de otro proveedor o de tu equipo.</p>
       <ul class="sd-chips mono"><li>Cualquier informe</li><li>Estado por hallazgo</li><li>Evidencia nueva</li></ul>
     </div>
-    <div class="viz scanlist" aria-hidden="true">
-      <svg viewBox="0 0 300 300">
-        <g class="row" transform="translate(0 66)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:0.35s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><text x="70" y="-1">Acceso roto en la API</text><text class="es" x="70" y="15">Corregido</text><path class="ln" d="M20 30H280"/></g>
-        <g class="row" transform="translate(0 126)"><rect class="st pa" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin pa" style="--d:1.38s"><path class="gi" d="M-5 1c2-4 5 4 10 0" fill="none"/></g><text x="70" y="-1">Panel sin límite de intentos</text><text class="es" x="70" y="15">Parcial</text><path class="ln" d="M20 30H280"/></g>
-        <g class="row" transform="translate(0 186)"><rect class="st ok" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin ok" style="--d:2.42s"><path class="gi" d="M-5 0l3.5 3.5L5 -4"/></g><text x="70" y="-1">Inyección SQL en búsqueda</text><text class="es" x="70" y="15">Corregido</text><path class="ln" d="M20 30H280"/></g>
-        <g class="row" transform="translate(0 246)"><rect class="st no" x="30" y="-13" width="26" height="26" rx="6"/><g transform="translate(43 0)" class="fin no" style="--d:3.45s"><path class="gi" d="M-4 -4l8 8M4 -4l-8 8"/></g><text x="70" y="-1">Base de datos expuesta</text><text class="es" x="70" y="15">No corregido</text><path class="ln" d="M20 30H280"/></g>
-        <g class="scan" style="--d:0s"><line x1="18" x2="282" y1="0" y2="0"/></g>
-      </svg>
-    </div>
+    <canvas class="sd-graf hoja" data-g="informe" role="img" aria-label="Informe cuyos hallazgos pasan a corregido o parcial"></canvas>
   </div>
 
   <p class="mono kicker"><span class="r">$</span> ./re-test --estados</p>
@@ -50,4 +42,4 @@ description: "Verifico que cada fallo reportado quedó corregido y que la soluci
     <a class="btn qbtn big" href="{{ '/cotizar/?s=retest' | relative_url }}">Cotizar <span aria-hidden="true">→</span></a>
   </div>
 </div>
-{% include vizdrive.html %}
+<script src="{{ '/assets/js/graficos.js' | relative_url }}" defer></script>

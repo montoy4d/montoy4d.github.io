@@ -13,15 +13,7 @@ description: "Ataques automatizados a la medida de tu sitio para comprobar si tu
       <p class="lead">Analizo cómo funciona tu sitio y construyo ataques automatizados a su medida para comprobar si tu captcha, tus límites de peticiones y tus controles de registro resisten a un atacante real.</p>
       <ul class="sd-chips mono"><li>A la medida</li><li>Re-test incluido</li><li>OWASP API6:2023</li></ul>
     </div>
-    <div class="abuse" aria-hidden="true" data-loc="es-EC" data-lim="límite" data-sc='[{"f": "registro", "sv": "ALTO", "c": "#f07a3e", "n": 512, "u": "cuentas en 60 s", "rows": [["captcha", "eludido", "f"], ["límite por usuario", "inexistente", "f"], ["verificación de correo", "resistió", "ok"]], "rq": 184, "lim": 100}, {"f": "inicio de sesión", "sv": "CRÍTICO", "c": "#e0343f", "n": 3200, "u": "intentos en 60 s", "rows": [["bloqueo por IP", "eludido", "f"], ["bloqueo de cuenta", "inexistente", "f"], ["alerta al usuario", "no se envió", "f"]], "rq": 240, "lim": 60}, {"f": "cupones", "sv": "MEDIO", "c": "#d9a441", "n": 87, "u": "cupones canjeados", "rows": [["código de un solo uso", "reutilizable", "f"], ["límite por cuenta", "resistió", "ok"], ["captcha", "resistió", "ok"]], "rq": 42, "lim": 50}, {"f": "API · catálogo", "sv": "ALTO", "c": "#f07a3e", "n": 18400, "u": "registros extraídos", "rows": [["límite de peticiones", "eludido", "f"], ["paginación", "sin control", "f"], ["token de acceso", "resistió", "ok"]], "rq": 150, "lim": 120}]'>
-      <div class="ab-b">
-        <div class="ab-h"><span class="mono t">flujo · <b class="fl"></b></span><span class="bdg"></span></div>
-        <div class="ab-big"><b class="count">0</b><span class="un"></span></div>
-        <div class="ab-rows"></div>
-        <div class="ab-meter"><div class="lab mono"><span>peticiones / s · <b class="rq">0</b></span><span class="lt"></span></div><div class="bar"><i></i><span class="lim"></span></div></div>
-      </div>
-      <div class="ab-dots"><s></s><s></s><s></s><s></s></div>
-    </div>
+    <canvas class="sd-graf" data-g="avalancha" role="img" aria-label="Volumen de un ataque automatizado en cuatro flujos distintos"></canvas>
   </div>
 
   <p class="mono kicker"><span class="r">$</span> ls ./objetivos</p>
@@ -55,4 +47,4 @@ description: "Ataques automatizados a la medida de tu sitio para comprobar si tu
     <a class="btn qbtn big" href="{{ '/cotizar/?s=automatizacion' | relative_url }}">Cotizar <span aria-hidden="true">→</span></a>
   </div>
 </div>
-{% include vizdrive.html %}
+<script src="{{ '/assets/js/graficos.js' | relative_url }}" defer></script>

@@ -801,3 +801,8 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1 0 auto;widt
 @media (max-width:640px){.soc{margin-left:-11px}.n .btn{padding:13px 18px}.vuela{height:400px;zoom:.9}.vuela:hover .d2{transform:translate(-78px,12px) rotate(-9deg)}.vuela:hover .d3{transform:translate(78px,12px) rotate(9deg)}.sg article{padding:28px 24px}.ini .lead{font-size:18.5px}.bg canvas{opacity:.55;-webkit-mask-image:none;mask-image:none}}
 /* gráficos de los servicios */
 .sd-graf{display:block;width:100%;max-width:440px;margin:0 auto;aspect-ratio:480/400;background:radial-gradient(closest-side,var(--bg) 55%,transparent)}.sd-graf.hoja{background:none;aspect-ratio:374/400;max-width:400px}
+/* botones: el texto siempre centrado y en una sola línea */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.sg .btn,.dos .btn,.sd-of .btn{white-space:nowrap}
+@media (max-width:640px){.sg .btn,.dos .btn{padding:14px 6px;font-size:15.5px}}
+@media (max-width:350px){.sg .btn,.dos .btn{font-size:14.5px}}

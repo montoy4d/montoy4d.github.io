@@ -3,6 +3,16 @@ title: "dwebs"
 description: "El reconocimiento inicial de un dominio en una sola consulta: trece servicios, cada hallazgo con su fuente y un informe listo para descargar."
 date: 2026-12-23
 tags: [reconocimiento, osint, dominios]
+portada: /assets/img/proyectos/dwebs/tarjeta.webp
+color: "47,138,132"
+tema: Reconocimiento de dominios
+datos: [Trece servicios, Sin cuenta para empezar, Informe en PDF y Markdown]
+enlace: https://dwebs.montoy4d.com
+enlace_texto: Abrir dwebs
+description_en: "Initial recon of a domain in a single lookup: thirteen services, every finding with its source and a report ready to download."
+tema_en: Domain reconnaissance
+datos_en: [Thirteen services, No account needed to start, PDF and Markdown report]
+enlace_texto_en: Open dwebs
 ---
 Lo primero que un atacante sabría de tu dominio, en una sola consulta.
 

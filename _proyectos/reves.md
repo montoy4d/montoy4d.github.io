@@ -3,6 +3,16 @@ title: "Reves"
 description: "El expediente completo de cada pentest, local y cifrado: alcance, bitácora, CVSS 4.0 e informes listos sin nube ni telemetría."
 date: 2026-12-20
 tags: [pentest, cifrado, informes]
+portada: /assets/img/proyectos/reves/tarjeta.webp
+color: "216,50,61"
+tema: Gestión de pentests
+datos: [Código abierto, Local y cifrado, Informe en PDF y Word]
+enlace: https://github.com/montoy4d/reves
+enlace_texto: Ver en GitHub
+description_en: "The full case file of every pentest, local and encrypted: scope, activity log, CVSS 4.0 and reports, with no cloud or telemetry."
+tema_en: Pentest management
+datos_en: [Open source, Local and encrypted, PDF and Word report]
+enlace_texto_en: View on GitHub
 ---
 El expediente completo de cada pentest, local y cifrado.
 

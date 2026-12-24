@@ -806,3 +806,12 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1 0 auto;widt
 .sg .btn,.dos .btn,.sd-of .btn{white-space:nowrap}
 @media (max-width:640px){.sg .btn,.dos .btn{padding:14px 6px;font-size:15.5px}}
 @media (max-width:350px){.sg .btn,.dos .btn{font-size:14.5px}}
+/* vitrina de proyectos */
+.vit{display:grid;gap:96px;margin-top:64px}.vit article{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:52px;align-items:center}.vit article:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.42fr)}
+.vf{position:relative;display:block;margin:0 0 0 -2.26%}.vit article:nth-child(even) .vf{order:2;margin:0 -2.26% 0 0}.vf:before{content:"";position:absolute;inset:-6% -4%;background:radial-gradient(closest-side,rgba(var(--c,216,50,61),.36),rgba(var(--c,216,50,61),.13) 55%,transparent);pointer-events:none}.vf img{position:relative;display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.vit article:hover .vf img{transform:translateY(-6px)}
+.vt h2{font:700 46px/1.1 var(--tit);letter-spacing:-.5px;margin:0 0 18px}.vt p{margin:0;color:var(--mut);font-size:17.5px;line-height:1.65}.vt .vq{font-size:14px;margin-bottom:12px}.vt ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:9px;font-size:14px;color:#cfcfd6}.vt li{display:flex;align-items:center;gap:11px}.vt li:before{content:"";width:6px;height:6px;background:var(--red);flex:none}
+.va{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:32px}.va .btn{border-radius:3px;padding:13px 22px;font-size:16px}.ve{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;text-decoration:none;color:#d6d6dc}.ve:hover{color:#fff}.ve svg{width:13px;height:13px;transition:transform .25s}.ve:hover svg{transform:translate(2px,-2px)}
+.vit article.sola{grid-template-columns:minmax(0,1fr)}.sola .vt{max-width:720px}
+@media (max-width:1240px){.vf:before{inset:-6% 0}}
+@media (max-width:900px){.vit{gap:72px;margin-top:40px}.vit article:nth-child(n){grid-template-columns:minmax(0,1fr);gap:26px}.vit article:nth-child(n) .vf{order:0;margin:0 -2.26%}.vt h2{font-size:38px}}
+@media (prefers-reduced-motion:reduce){.vf img,.ve svg{transition:none}}

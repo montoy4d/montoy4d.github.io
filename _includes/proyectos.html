@@ -1,0 +1,33 @@
+{%- comment -%}
+  Vitrina de proyectos: la captura a un lado, el texto al otro, y el orden se alterna.
+  Cada proyecto se describe en su front matter: portada, color, tema, datos, enlace y enlace_texto.
+  Los campos terminados en _en son para la página en inglés. Sin portada, se muestra solo el texto.
+{%- endcomment -%}
+{%- assign LL = page.lang | default: site.lang -%}{%- assign LT = site.data.i18n[LL] -%}
+{%- assign all = site.proyectos | sort: 'date' | reverse -%}
+{%- assign enrefs = "|" -%}
+{%- for it in all -%}{%- if it.lang == 'en' -%}{%- assign r = it.ref | default: it.slug -%}{%- assign enrefs = enrefs | append: r | append: "|" -%}{%- endif -%}{%- endfor -%}
+<div class="vit">
+{%- for it in all -%}
+  {%- assign r = it.ref | default: it.slug -%}{%- assign key = "|" | append: r | append: "|" -%}
+  {%- assign show = false -%}{%- assign badge = false -%}
+  {%- assign tema = it.tema -%}{%- assign des = it.description -%}{%- assign datos = it.datos -%}{%- assign etq = it.enlace_texto -%}
+  {%- if LL == 'en' -%}
+    {%- if it.lang == 'en' -%}{%- assign show = true -%}{%- else -%}{%- unless enrefs contains key -%}{%- assign show = true -%}{%- assign badge = true -%}
+      {%- assign tema = it.tema_en | default: tema -%}{%- assign des = it.description_en | default: des -%}{%- assign datos = it.datos_en | default: datos -%}{%- assign etq = it.enlace_texto_en | default: etq -%}
+    {%- endunless -%}{%- endif -%}
+  {%- elsif it.lang != 'en' -%}{%- assign show = true -%}{%- endif -%}
+  {%- if show %}
+  <article class="reveal{% unless it.portada %} sola{% endunless %}"{% if it.color %} style="--c:{{ it.color }}"{% endif %}>
+    {% if it.portada %}<a class="vf" href="{{ it.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ it.portada | relative_url }}" width="1400" height="788" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}></a>{% endif %}
+    <div class="vt">
+      {% if tema %}<p class="mono vq">{{ tema }}</p>{% endif %}
+      <h2>{{ it.title }}{% if badge %} <span class="lb mono" title="{{ LT.es_badge }}" lang="es">ES</span>{% endif %}</h2>
+      <p>{{ des }}</p>
+      {% if datos %}<ul class="mono">{% for d in datos %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+      <div class="va"><a class="btn" href="{{ it.url | relative_url }}"{% if badge %} hreflang="es"{% endif %}>{{ LT.view_project }}</a>{% if it.enlace %}<a class="ve" href="{{ it.enlace }}" target="_blank" rel="noopener">{{ etq }}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>{% endif %}</div>
+    </div>
+  </article>
+  {%- endif -%}
+{%- endfor %}
+</div>

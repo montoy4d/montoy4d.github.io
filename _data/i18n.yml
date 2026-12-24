@@ -20,6 +20,7 @@ es:
   kinds: {writeups: /writeups/, blog: /blog/, proyectos: /proyectos/}
   kind_names: {writeups: writeups, blog: blog, proyectos: proyectos}
   es_badge: En español
+  view_project: Ver proyecto
 
 en:
   home: /en/
@@ -40,3 +41,4 @@ en:
   kinds: {writeups: /en/writeups/, blog: /en/blog/, proyectos: /en/projects/}
   kind_names: {writeups: writeups, blog: blog, proyectos: projects}
   es_badge: In Spanish
+  view_project: View project

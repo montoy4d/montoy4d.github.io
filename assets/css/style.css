@@ -815,3 +815,12 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1 0 auto;widt
 @media (max-width:1240px){.vf:before{inset:-6% 0}}
 @media (max-width:900px){.vit{gap:72px;margin-top:40px}.vit article:nth-child(n){grid-template-columns:minmax(0,1fr);gap:26px}.vit article:nth-child(n) .vf{order:0;margin:0 -2.26%}.vt h2{font-size:38px}}
 @media (prefers-reduced-motion:reduce){.vf img,.ve svg{transition:none}}
+/* consulta a dwebs desde el inicio */
+.dwa{padding-block:80px 78px;text-align:center;scroll-margin-top:62px}.dwa h2,.dwa p,.dwa small{text-wrap:balance}.dwa p{max-width:56ch;margin:18px auto 38px;color:#c3c3ca;font-size:18.5px;line-height:1.65}
+.dwa form{display:flex;align-items:stretch;max-width:680px;margin:0 auto;padding:6px;border:1px solid #4a4a53;border-radius:4px;background:#0c0c0e;transition:border-color .25s,box-shadow .25s}.dwa form:hover{border-color:#6a6a75}.dwa form:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgba(216,50,61,.16)}
+.dwa label{display:flex;align-items:center;gap:9px;padding-left:16px;font-size:17px;line-height:1;color:#d6d6dc;cursor:text}.dwa input{flex:1;min-width:0;height:52px;margin:0;padding:0 14px 0 10px;border:0;outline:0!important;background:none;color:#fff;font:400 17px/1 var(--mono);caret-color:var(--red)}.dwa input::placeholder{color:#81818c;opacity:1}
+.dwa .btn{gap:9px;border-radius:3px;padding:0 26px;font:600 16px/1 var(--sans);cursor:pointer;white-space:nowrap}.dwa .btn svg{width:13px;height:13px;transition:transform .25s}.dwa .btn:hover svg{transform:translate(2px,-2px)}.dwa .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dwa small{display:block;min-height:4.65em;max-width:60ch;margin:20px auto 0;font-size:14px;line-height:1.55;color:var(--mut)}.dwa small.mal{color:#ff8088}@media (min-width:480px){.dwa small{min-height:3.1em}}@media (min-width:760px){.dwa small{min-height:1.55em;max-width:none}}
+@media (max-width:820px){.dwa{padding-block:56px 50px}}
+@media (max-width:560px){.dwa p{font-size:17.5px;margin-bottom:30px}.dwa form{flex-wrap:wrap}.dwa label{padding-left:12px}.dwa input{font-size:16px}.dwa label{font-size:16px}.dwa .btn{width:100%;height:50px}}
+@media (prefers-reduced-motion:reduce){.dwa .btn svg,.dwa form{transition:none}}

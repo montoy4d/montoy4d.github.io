@@ -1,0 +1,93 @@
+---
+layout: default
+ref: about
+title: "About"
+description: "Who is behind montoy4d."
+---
+<div class="wrap page wide">
+  <div class="yo">
+    <div class="txt">
+      <h1>I am Adrián <span class="r">Montoya</span></h1>
+      <p>It all started in 2024, when I wanted to understand how a wifi network gets broken into. I had no clear path to follow. I spent a lot of time studying on my own and did not stop until I understood each topic and mastered it.</p>
+      <p>Over time I began to notice flaws in web applications almost by instinct, until I realized there was a whole discipline behind it. That is how I came to pentesting, little by little. Today I test applications, APIs and infrastructure with authorization, take part in CTFs and other competitions, and keep learning and refining my techniques.</p>
+      <dl><div><dt>Focus</dt><dd>Web, API and infrastructure</dd></div><div><dt>Code</dt><dd>Python, Bash</dd></div><div><dt>Practice</dt><dd>Hack The Box, TryHackMe</dd></div><div><dt>Based in</dt><dd>Ecuador, working remotely</dd></div></dl>
+      <div class="dos"><a class="btn" href="{{ '/en/#contact' | relative_url }}">Let's talk</a><a class="btn ghost" href="{{ '/en/#services' | relative_url }}">See services</a></div>
+    </div>
+    <div class="live">
+      <div class="tbar"><span class="mono">root@montoy4d</span></div>
+      <div class="lv mono" id="lv" aria-live="polite"></div>
+      <div class="lf" id="lf"><button type="button">whoami</button><button type="button">services</button><button type="button">certs</button><button type="button">contact</button></div>
+    </div>
+  </div>
+</div>
+<div class="velo"><div class="wrap lema"><p>Obsess until you are <span class="r">satisfied</span><small>If you want to achieve or build something, do not let go until it is done.</small></p></div></div>
+{% assign c = site.data.certificaciones %}
+<div><div class="wrap page wide" id="certificaciones">
+  <h2 class="cs-h">Competitions</h2>
+  <div class="log">
+  {% for x in c.competencias %}{% if forloop.first %}
+    <div class="g"><strong>Rank 125</strong><p>out of 5,637 teams, with all 111 flags solved</p><h3>{{ x.nombre_en | default: x.nombre }}</h3><div>{{ x.emisor }} · {{ x.fecha_en | default: x.fecha }} · <a href="{{ x.url }}">View credential</a></div></div>
+  {% else %}
+    <div class="m" style="--c:{{ x.color }}"><h3>{{ x.nombre_en | default: x.nombre }}</h3><p>{{ x.emisor }} · {{ x.fecha_en | default: x.fecha }} · {{ x.detalle_en | default: x.detalle }}</p><a href="{{ x.url }}">View credential</a></div>
+  {% endif %}{% endfor %}
+  </div>
+  <div class="dosc">
+    {% assign listas = c.profesionales | where_exp: 'x', 'x.url' %}{% if listas.size > 0 %}<h2>Certifications</h2><ul>{% for x in listas %}<li style="--c:{{ x.color }}"><b>{{ x.nombre_en | default: x.nombre }}</b><span>{{ x.emisor }}</span><a href="{{ x.url }}">View credential</a></li>{% endfor %}</ul>{% endif %}
+    <h2>Training</h2><ul>{% for x in c.cursos %}<li style="--c:{{ x.color }}"><b>{{ x.nombre_en | default: x.nombre }}</b><span>{{ x.emisor }} · {{ x.fecha_en | default: x.fecha }}</span><a href="{{ x.url }}">View credential</a></li>{% endfor %}</ul>
+  </div>
+</div></div>
+<script>
+(function(){
+  var box=document.getElementById('lv'),live=box&&box.parentNode,hint=document.getElementById('lf');if(!box)return;
+  var D={
+    mail:{{ site.email | jsonify }},
+    wa:{{ site.whatsapp | jsonify }},
+    certs:[{% for x in site.data.certificaciones.profesionales %}{% if x.url %}{% assign e = x.estado_en | default: x.estado %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endif %}{% endfor %}{% for x in site.data.certificaciones.competencias %}{% assign e = x.fecha_en | default: x.fecha %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endfor %}],
+    url:{writeups:{{ '/en/writeups/' | relative_url | jsonify }},blog:{{ '/en/blog/' | relative_url | jsonify }},contact:{{ '/en/#contact' | relative_url | jsonify }}}
+  };
+  var inp,hist=[],hi=0;
+  function trim(){box.scrollTop=box.scrollHeight;}
+  function out(cls,html){var p=document.createElement('p');p.className=cls;p.innerHTML=html;box.insertBefore(p,inp.parentNode);trim();}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
+
+  /* ---------- interactive mode ---------- */
+  var C={
+    help:function(){return[["o","whoami     who I am"],["o","services   what I can do for your project"],["o","certs      certifications and competitions"],["o","contact    how to reach me"],["o","writeups   go to my writeups"],["o","blog       go to the blog"],["o","clear      clear the screen"]];},
+    whoami:function(){return[["o","Adrián Montoya · Offensive security"],["o","I test web applications, APIs and infrastructure."]];},
+    services:function(){return[["o","01  Pentesting (web, API and infrastructure)"],["o","02  External exposure assessment"],["o","03  Offensive automation"],["o","04  Fix verification re-test"]];},
+    certs:function(){return D.certs.map(function(x){return["o",x];});},
+    contact:function(){return[["ok",'Email     <a href="mailto:'+D.mail+'">'+D.mail+'</a>'],["ok",'WhatsApp  <a href="https://wa.me/'+D.wa+'">+'+D.wa+'</a>']];},
+    writeups:function(){setTimeout(function(){location.href=D.url.writeups;},600);return[["o","cd ~/writeups …"]];},
+    blog:function(){setTimeout(function(){location.href=D.url.blog;},600);return[["o","cd ~/blog …"]];},
+    ls:function(){return[["o","services  certs  contact  writeups  blog"]];},
+    sudo:function(){return[["w","montoy4d is not in the sudoers file. This incident will be reported."]];},
+    clear:function(){box.innerHTML='';box.appendChild(inp.parentNode);return[];}
+  };
+  C.service=C.services;C.certifications=C.certs;
+  var HACK=/^(nmap|ffuf|sqlmap|nuclei|hydra|curl|gobuster|subfinder|nikto|msfconsole)\b/;
+  function run(raw){
+    var v=raw.trim();out('',"<span class=\"r\">$</span> "+esc(raw));
+    if(!v)return;hist.push(v);hi=hist.length;
+    var name=v.split(/\s+/)[0].toLowerCase(),res;
+    if(/^rm\s+-rf/.test(v))res=[["w","Nice try."]];
+    else if(HACK.test(name))res=[["w","Only with written authorization."],["o","Type contact and let's talk."]];
+    else if(C[name])res=C[name]();
+    else res=[["o","zsh: command not found: "+esc(name)],["o","try help"]];
+    if(res)res.forEach(function(r){out(r[0],r[1]);});
+  }
+  var p=document.createElement('p');p.className='in';p.innerHTML='<span class="r">$</span> ';
+  inp=document.createElement('input');inp.type='text';inp.setAttribute('aria-label','Command');inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');
+  p.appendChild(inp);box.appendChild(p);
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var v=inp.value;inp.value='';run(v);}
+    else if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi];}e.preventDefault();}
+    else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;inp.value=hist[hi];}else{hi=hist.length;inp.value='';}e.preventDefault();}
+    else if(e.key==='l'&&e.ctrlKey){C.clear();e.preventDefault();}
+  });
+  hint.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')run(e.target.textContent);});
+  box.addEventListener('click',function(e){if(!e.target.closest('a'))inp.focus();});
+  /* luz suave que sigue al mouse en cada credencial */
+  document.querySelectorAll('.log>div,.dosc li').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');});});
+  run('whoami');if(innerWidth>900){run('help');run('services');if(inp.getBoundingClientRect().bottom+76<box.getBoundingClientRect().bottom)run('contact');}
+})();
+</script>

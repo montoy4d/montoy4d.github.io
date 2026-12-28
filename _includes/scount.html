@@ -1,0 +1,10 @@
+<script>
+/* Contador de la página de Automatización: cuenta hasta el objetivo en bucle. */
+(function(){
+  var el=document.querySelector('.scn [data-count]');if(!el)return;
+  var max=+el.dataset.count;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=max;return;}
+  function run(){var t0=null;requestAnimationFrame(function s(ts){t0=t0||ts;var p=Math.min(1,(ts-t0)/2000);el.textContent=Math.floor(p*max);if(p<1)requestAnimationFrame(s);else setTimeout(run,800);});}
+  run();
+})();
+</script>

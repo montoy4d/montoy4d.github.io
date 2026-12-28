@@ -1,0 +1,22 @@
+{%- comment -%}
+  Idioma de la página y enlace a su traducción.
+  L = idioma actual · T = textos de la interfaz · alt = URL en el otro idioma
+  alt_real = true si existe una traducción de esta misma página o post.
+  Se enlazan por "ref" (páginas) o por el nombre del archivo (posts).
+{%- endcomment -%}
+{%- assign L = page.lang | default: site.lang -%}
+{%- assign T = site.data.i18n[L] -%}
+{%- if L == 'en' -%}{%- assign OL = 'es' -%}{%- else -%}{%- assign OL = 'en' -%}{%- endif -%}
+{%- assign R = page.ref | default: page.slug -%}
+{%- assign alt = nil -%}{%- assign alt_real = false -%}
+{%- if R -%}
+  {%- assign pool = site.pages | concat: site.writeups | concat: site.blog | concat: site.proyectos -%}
+  {%- for x in pool -%}
+    {%- assign xr = x.ref | default: x.slug -%}
+    {%- assign xl = x.lang | default: site.lang -%}
+    {%- if xr == R and xl == OL -%}{%- assign alt = x.url -%}{%- assign alt_real = true -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- unless alt_real -%}
+  {%- if page.kind -%}{%- assign alt = site.data.i18n[OL].kinds[page.kind] -%}{%- else -%}{%- assign alt = site.data.i18n[OL].home -%}{%- endif -%}
+{%- endunless -%}

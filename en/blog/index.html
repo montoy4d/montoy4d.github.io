@@ -1,0 +1,12 @@
+---
+layout: default
+ref: blog
+title: "Blog"
+description: "Ideas, opinions and current topics on cybersecurity, technology and privacy."
+---
+<div class="wrap page wide">
+  <p class="mono kicker"><span class="r">$</span> ls -t ~/blog</p>
+  <h1>Blog</h1>
+  <p class="lead">Ideas, opinions and current topics on cybersecurity, technology and privacy.</p>
+  {% include list.html items=site.blog dir="~/blog" msg="The first posts are coming soon." %}
+</div>

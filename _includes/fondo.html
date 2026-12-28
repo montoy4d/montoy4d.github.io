@@ -1,0 +1,31 @@
+<canvas id="fondo"></canvas>
+<script>
+/* fondo: una corriente de caracteres que ondea; se enciende cerca del cursor */
+(function(){
+  var c=document.getElementById('fondo'),x=c.getContext('2d'),A='0123456789abcdefx/{}<>$#:;=+*&%?',N=9,CW=11,CH=18,W,H,D,co,fi,hz,at,ult=0,mx=-999,my=-999,px=mx,py=my;
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mide(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;co=Math.ceil(W/CW);fi=Math.ceil(H/CH);
+    hz=new Float32Array(co*fi);for(var i=0;i<hz.length;i++)hz[i]=Math.random();
+    /* cada carácter se dibuja una sola vez, en gris y en rojo, con nueve intensidades */
+    at=document.createElement('canvas');at.width=CW*D*A.length;at.height=CH*D*N*2;var g=at.getContext('2d');g.scale(D,D);g.font='500 13px "JetBrains Mono",monospace';g.textBaseline='middle';g.textAlign='center';
+    for(var r=0;r<2;r++)for(var k=0;k<N;k++){g.fillStyle=r?'rgba(236,66,78,'+(.12+.78*k/(N-1))+')':'rgba(190,194,208,'+(.05+.4*k/(N-1))+')';for(var a=0;a<A.length;a++)g.fillText(A[a],a*CW+CW/2,(r*N+k)*CH+CH/2);}}
+  function pinta(t){
+    var w=CW*D,h=CH*D,s=Math.sin,i,j;x.clearRect(0,0,c.width,c.height);px+=(mx-px)*.18;py+=(my-py)*.18;
+    for(i=0;i<co;i++){
+      var o1=3.4*s(i*.034+t*.34)+1.7*s(i*.079-t*.23),o2=s(i*.05-t*.8),o3=s(i*.021-t*.42),dx=(i*CW-px)/150;
+      for(j=0;j<fi;j++){
+        var p=j+o1,f=.5+.5*s(p*.46+s(p*.17+t*.1)*1.6),b=f*f*(.36+.34*o2*s(p*.3)+.3*o3),dy=(j*CH-py)/150,q=dx*dx+dy*dy,z=hz[j*co+i];
+        if(q<1)b+=(1-q)*.55;
+        if(b<.1)continue;
+        var roj=(b>.6&&z>.5)||(z>.985&&b>.25)?N:0,k=Math.min(N-1,b*N|0),ch=(z*997+(t*(.5+z*2.4)|0)*7)%A.length|0;
+        x.drawImage(at,ch*w,(roj+k)*h,w,h,i*w,j*h,w,h);
+      }}
+  }
+  function paso(ms){requestAnimationFrame(paso);if(document.hidden||ms-ult<40)return;ult=ms;pinta(ms/1000+20);}
+  mide();addEventListener('resize',function(){if(innerWidth===W&&Math.abs(innerHeight-H)<120)return;mide();if(quieto)pinta(20);});
+  if(document.fonts)document.fonts.ready.then(function(){mide();if(quieto)pinta(20);});
+  if(quieto){pinta(20);return;}
+  if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',function(e){if(mx<-900){px=e.clientX;py=e.clientY;}mx=e.clientX;my=e.clientY;},{passive:true});
+  requestAnimationFrame(paso);
+})();
+</script>

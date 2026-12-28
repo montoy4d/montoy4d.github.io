@@ -1,0 +1,44 @@
+# Textos de la interfaz en cada idioma (menú, enlaces y etiquetas compartidas).
+# Las páginas en inglés están en la carpeta /en/. Cada página lleva "ref" en su front matter
+# para enlazarse con su traducción; los posts usan el mismo nombre de archivo.
+es:
+  home: /
+  brand_aria: Montoy4d, inicio
+  menu_aria: Abrir menú
+  lang_aria: Idioma
+  nav:
+    - [Servicios, /#servicios]
+    - [Writeups, /writeups/]
+    - [Blog, /blog/]
+    - [Proyectos, /proyectos/]
+    - [Sobre mí, /sobre-mi/]
+  contact: Contacto
+  contact_url: /#contacto
+  privacy: Privacidad
+  privacy_url: /privacidad/
+  date: "%d/%m/%Y"
+  kinds: {writeups: /writeups/, blog: /blog/, proyectos: /proyectos/}
+  kind_names: {writeups: writeups, blog: blog, proyectos: proyectos}
+  es_badge: En español
+  view_project: Ver proyecto
+
+en:
+  home: /en/
+  brand_aria: Montoy4d, home
+  menu_aria: Open menu
+  lang_aria: Language
+  nav:
+    - [Services, /en/#services]
+    - [Writeups, /en/writeups/]
+    - [Blog, /en/blog/]
+    - [Projects, /en/projects/]
+    - [About, /en/about/]
+  contact: Contact
+  contact_url: /en/#contact
+  privacy: Privacy
+  privacy_url: /en/privacy/
+  date: "%b %-d, %Y"
+  kinds: {writeups: /en/writeups/, blog: /en/blog/, proyectos: /en/projects/}
+  kind_names: {writeups: writeups, blog: blog, proyectos: projects}
+  es_badge: In Spanish
+  view_project: View project

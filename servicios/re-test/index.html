@@ -1,0 +1,45 @@
+---
+layout: default
+ref: svc-retest
+title: "Re-test de correcciones"
+description: "Verifico que cada fallo reportado quedó corregido y que la solución no se puede eludir fácilmente."
+---
+<div class="wrap page wide sd">
+  <a class="back mono" href="{{ '/#servicios' | relative_url }}">← servicios</a>
+  <div class="sd-hero">
+    <div>
+      <p class="mono kicker"><span class="r">$</span> ./re-test --info</p>
+      <h1>Re-test de correcciones</h1>
+      <p class="lead">Corregir no siempre significa cerrar. Vuelvo a atacar cada fallo reportado para confirmar que la corrección funciona y que no se puede eludir fácilmente, sin importar si el informe original fue mío, de otro proveedor o de tu equipo.</p>
+      <ul class="sd-chips mono"><li>Cualquier informe</li><li>Estado por hallazgo</li><li>Evidencia nueva</li></ul>
+    </div>
+    <canvas class="sd-graf hoja" data-g="informe" role="img" aria-label="Informe cuyos hallazgos pasan a corregido o parcial"></canvas>
+  </div>
+
+  <p class="mono kicker"><span class="r">$</span> ./re-test --estados</p>
+  <h2 class="reveal">Cada hallazgo, con su estado</h2>
+  <div class="sd-grid st3">
+    <div class="card reveal"><b><span class="tag ok">CORREGIDO</span></b><p>El ataque original ya no funciona y la corrección resiste variantes razonables.</p></div>
+    <div class="card reveal"><b><span class="tag hi">PARCIAL</span></b><p>El riesgo bajó, pero todavía existe una forma de explotarlo. Te explico qué falta.</p></div>
+    <div class="card reveal"><b><span class="tag">NO CORREGIDO</span></b><p>El fallo sigue presente. Te muestro la evidencia nueva y cómo resolverlo.</p></div>
+  </div>
+
+  <p class="mono kicker"><span class="r">$</span> cat ./entregables</p>
+  <h2 class="reveal">Qué recibes</h2>
+  <div class="deliv">
+    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M8.5 12.5l2.2 2.2 4.8-4.8"/></svg></span><span class="dn">01</span><b>Informe de cierre</b><p>El estado final de cada hallazgo en un solo documento.</p></div>
+    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/><path d="M8.5 11l2 2 3.5-3.5"/></svg></span><span class="dn">02</span><b>Evidencia actualizada</b><p>Pruebas nuevas de que cada corrección funciona o no.</p></div>
+    <div class="dv reveal"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="M12 8l-1.5 4h3L12 16"/></svg></span><span class="dn">03</span><b>Observaciones nuevas</b><p>Si noto indicios de otro fallo al verificar, los menciono para evaluarlos aparte.</p></div>
+    <div class="dv reveal last"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15.5 17.5l2 2 4-4"/></svg></span><span class="dn">04</span><b>Qué falta corregir</b><p>Recomendaciones claras para lo que quedó pendiente.</p></div>
+  </div>
+
+  <div class="sd-cta reveal">
+    <div>
+      <p class="mono kicker"><span class="r">$</span> ./cotizar --re-test</p>
+      <h2>¿Ya corregiste? Comprobemos que funciona</h2>
+      <p>Cuéntame sobre la revisión anterior y te preparo una propuesta a medida.</p>
+    </div>
+    <a class="btn qbtn big" href="{{ '/cotizar/?s=retest' | relative_url }}">Cotizar <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+<script src="{{ '/assets/js/graficos.js' | relative_url }}" defer></script>

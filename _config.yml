@@ -1,0 +1,48 @@
+title: Montoy4d
+description: Seguridad ofensiva
+url: "https://montoy4d.com"
+baseurl: ""
+lang: es
+author: Adrián Montoya
+email: montoywork4@gmail.com
+whatsapp: "593939728571"
+linkedin: "https://www.linkedin.com/in/adri%C3%A1n-montoya-053247440/"
+github: "https://github.com/montoy4d"
+hackthebox: "https://profile.hackthebox.com/profile/01a007ed-dcb7-71db-b6b5-4c3c3e9c4b70"
+tryhackme: "https://tryhackme.com/p/montoy4d"
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+timezone: America/Guayaquil
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-redirect-from
+collections:
+  writeups:
+    output: true
+    permalink: /writeups/:name/
+  blog:
+    output: true
+    permalink: /blog/:name/
+  proyectos:
+    output: true
+    permalink: /proyectos/:name/
+defaults:
+  - scope: {type: writeups}
+    values: {layout: post, kind: writeups}
+  - scope: {type: blog}
+    values: {layout: post, kind: blog}
+  - scope: {type: proyectos}
+    values: {layout: post, kind: proyectos}
+  # Versión en inglés: los posts traducidos van en _blog/en, _writeups/en o _proyectos/en
+  - scope: {path: "_writeups/en", type: writeups}
+    values: {lang: en, permalink: "/en/writeups/:name/"}
+  - scope: {path: "_blog/en", type: blog}
+    values: {lang: en, permalink: "/en/blog/:name/"}
+  - scope: {path: "_proyectos/en", type: proyectos}
+    values: {lang: en, permalink: "/en/projects/:name/"}
+  - scope: {path: "en"}
+    values: {lang: en}
+exclude: [README.md, Gemfile, Gemfile.lock, _plantillas]

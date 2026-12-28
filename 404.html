@@ -1,0 +1,29 @@
+---
+layout: default
+lang: es
+title: "Página no encontrada"
+permalink: /404.html
+sitemap: false
+noindex: true
+---
+<section class="wrap e4">
+  <p class="prompt mono">root<span class="r">@</span>montoy4d:~# cd <span id="ruta">404</span></p>
+  <p class="num" aria-hidden="true">404</p>
+  <h1>Esta página <span class="r">no existe</span></h1>
+  <p class="lead">El enlace está mal escrito o la página cambió de lugar.</p>
+  <p class="cta"><a class="btn" href="{{ '/' | relative_url }}">Volver al inicio</a><a class="btn ghost" href="{{ '/proyectos/' | relative_url }}">Ver proyectos</a></p>
+</section>
+<script>
+/* GitHub sirve esta página para cualquier dirección que no exista. Si era de /en/ o el visitante eligió inglés, muestra esa versión. */
+(function(){
+  function ruta(){var r;try{r=decodeURIComponent(location.pathname);}catch(e){r=location.pathname;}document.getElementById('ruta').textContent=r.length>26?r.slice(0,25)+'…':r;}
+  ruta();
+  var g=null;try{g=localStorage.getItem('m4d-lang');}catch(e){}
+  if(!(g==='en'||/^\/en(\/|$)/.test(location.pathname))||document.documentElement.lang==='en')return;
+  fetch('/en/404.html').then(function(r){return r.ok?r.text():Promise.reject();}).then(function(h){
+    var d=new DOMParser().parseFromString(h,'text/html');
+    ['.nav','main','footer'].forEach(function(s){var a=document.querySelector(s),b=d.querySelector(s);if(a&&b)a.replaceWith(document.adoptNode(b));});
+    document.documentElement.lang='en';document.title=d.title;ruta();var l=document.getElementById('lgt');if(l)l.remove();
+  }).catch(function(){});
+})();
+</script>

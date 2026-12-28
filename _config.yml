@@ -19,6 +19,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-redirect-from
+  - jekyll-sitemap
 collections:
   writeups:
     output: true
@@ -30,6 +31,9 @@ collections:
     output: true
     permalink: /proyectos/:name/
 defaults:
+  # Los certificados se abren desde el sitio, pero no van en el mapa para buscadores
+  - scope: {path: "assets/docs"}
+    values: {sitemap: false}
   - scope: {type: writeups}
     values: {layout: post, kind: writeups}
   - scope: {type: blog}

@@ -1,0 +1,16 @@
+---
+layout: default
+lang: en
+title: "Page not found"
+permalink: /en/404.html
+sitemap: false
+noindex: true
+---
+<section class="wrap e4">
+  <p class="prompt mono">root<span class="r">@</span>montoy4d:~# cd <span id="ruta">404</span></p>
+  <p class="num" aria-hidden="true">404</p>
+  <h1>This page <span class="r">doesn't exist</span></h1>
+  <p class="lead">The link is misspelled or the page has moved.</p>
+  <p class="cta"><a class="btn" href="{{ '/en/' | relative_url }}">Back to home</a><a class="btn ghost" href="{{ '/en/projects/' | relative_url }}">See projects</a></p>
+</section>
+<script>document.getElementById('ruta').textContent=location.pathname;</script>

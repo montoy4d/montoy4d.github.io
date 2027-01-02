@@ -1,7 +1,16 @@
 # color: tono de la tarjeta al pasar el mouse (halo, borde y "Ver credencial").
 # Una certificación profesional aparece en la página en cuanto se le agrega su url.
+# Necesita también fecha y fecha_en. La imagen del certificado es opcional.
 # Los campos *_en se usan en la versión en inglés; si faltan, se muestra el texto en español.
 profesionales:
+  - nombre: Certified Web Red Team Analyst
+    sigla: Web-RTA
+    emisor: CyberWarFare Labs
+    color: "#ff3b3b"
+    fecha: ene. 2027
+    fecha_en: Jan 2027
+    url: https://labs.cyberwarfare.live/credential/achievement/6b384944ba81725633cfc48f
+    imagen: /assets/img/certificados/web-rta.webp
   - nombre: eJPT · Junior Penetration Tester
     emisor: INE Security
     color: "#4f8bff"

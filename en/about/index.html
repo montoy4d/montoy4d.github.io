@@ -23,6 +23,15 @@ description: "Who is behind montoy4d."
 <div class="velo"><div class="wrap lema"><p>Obsess until you are <span class="r">satisfied</span><small>If you want to achieve or build something, do not let go until it is done.</small></p></div></div>
 {% assign c = site.data.certificaciones %}
 <div><div class="wrap page wide" id="certificaciones">
+  {% assign pro = c.profesionales | where_exp: 'x', 'x.url' %}{% if pro.size > 0 %}<h2 class="cs-h">Certifications</h2>
+  <div class="creds">
+  {% for x in pro %}
+    <div class="cred" style="--c:{{ x.color }}">
+      <div><h3>{{ x.nombre_en | default: x.nombre }}</h3><p>{% if x.sigla %}{{ x.sigla }} · {% endif %}{{ x.emisor }} · <span>{{ x.fecha_en | default: x.fecha }}</span></p><a href="{{ x.url }}">View credential</a></div>
+      {% if x.imagen %}<img src="{{ x.imagen | relative_url }}" width="1200" height="849" loading="lazy" alt="Certificate for {{ x.nombre_en | default: x.nombre }}">{% endif %}
+    </div>
+  {% endfor %}
+  </div>{% endif %}
   <h2 class="cs-h">Competitions</h2>
   <div class="log">
   {% for x in c.competencias %}{% if forloop.first %}
@@ -32,7 +41,6 @@ description: "Who is behind montoy4d."
   {% endif %}{% endfor %}
   </div>
   <div class="dosc">
-    {% assign listas = c.profesionales | where_exp: 'x', 'x.url' %}{% if listas.size > 0 %}<h2>Certifications</h2><ul>{% for x in listas %}<li style="--c:{{ x.color }}"><b>{{ x.nombre_en | default: x.nombre }}</b><span>{{ x.emisor }}</span><a href="{{ x.url }}">View credential</a></li>{% endfor %}</ul>{% endif %}
     <h2>Training</h2><ul>{% for x in c.cursos %}<li style="--c:{{ x.color }}"><b>{{ x.nombre_en | default: x.nombre }}</b><span>{{ x.emisor }} · {{ x.fecha_en | default: x.fecha }}</span><a href="{{ x.url }}">View credential</a></li>{% endfor %}</ul>
   </div>
 </div></div>
@@ -42,7 +50,7 @@ description: "Who is behind montoy4d."
   var D={
     mail:{{ site.email | jsonify }},
     wa:{{ site.whatsapp | jsonify }},
-    certs:[{% for x in site.data.certificaciones.profesionales %}{% if x.url %}{% assign e = x.estado_en | default: x.estado %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endif %}{% endfor %}{% for x in site.data.certificaciones.competencias %}{% assign e = x.fecha_en | default: x.fecha %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endfor %}],
+    certs:[{% for x in site.data.certificaciones.profesionales %}{% if x.url %}{% assign e = x.fecha_en | default: x.fecha %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endif %}{% endfor %}{% for x in site.data.certificaciones.competencias %}{% assign e = x.fecha_en | default: x.fecha %}{{ x.nombre | append: ' · ' | append: e | jsonify }},{% endfor %}],
     url:{writeups:{{ '/en/writeups/' | relative_url | jsonify }},blog:{{ '/en/blog/' | relative_url | jsonify }},contact:{{ '/en/#contact' | relative_url | jsonify }}}
   };
   var inp,hist=[],hi=0;
@@ -87,7 +95,7 @@ description: "Who is behind montoy4d."
   hint.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')run(e.target.textContent);});
   box.addEventListener('click',function(e){if(!e.target.closest('a'))inp.focus();});
   /* luz suave que sigue al mouse en cada credencial */
-  document.querySelectorAll('.log>div,.dosc li').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');});});
+  document.querySelectorAll('.cred,.log>div,.dosc li').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');});});
   run('whoami');if(innerWidth>900){run('help');run('services');if(inp.getBoundingClientRect().bottom+76<box.getBoundingClientRect().bottom)run('contact');}
 })();
 </script>
